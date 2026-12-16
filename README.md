@@ -1,6 +1,6 @@
 # Maquette TV — premier jet (16/12/2026)
 
-**Voir le site en ligne : https://lkptt14.github.io/agia/**
+**Voir le site en ligne : https://peace-of-advice.github.io/agia/**
 
 Nouvelle maquette, séparée de `Site/` (qui n'a pas été touché).
 En local, à ouvrir avec **Live Server** (clic droit sur `index.html` › Open with Live Server) : la 3D ne marche pas en double-cliquant sur le fichier.
