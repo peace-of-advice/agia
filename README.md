@@ -1,7 +1,9 @@
 # Maquette TV — premier jet (16/12/2026)
 
+**Voir le site en ligne : https://lkptt14.github.io/agia/**
+
 Nouvelle maquette, séparée de `Site/` (qui n'a pas été touché).
-À ouvrir avec **Live Server** (clic droit sur `index.html` › Open with Live Server) : la 3D ne marche pas en double-cliquant sur le fichier.
+En local, à ouvrir avec **Live Server** (clic droit sur `index.html` › Open with Live Server) : la 3D ne marche pas en double-cliquant sur le fichier.
 
 ## Pages
 - `index.html` : vitrine brisée, télévision cathodique, rue 3D de nuit = navigation. ← → pour zapper, Entrée ou clic sur l'écran pour entrer. Boutique en bas (provisoire).
