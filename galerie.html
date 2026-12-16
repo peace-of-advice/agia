@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie — Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/galerie.css">
+</head>
+<body class="p-galerie">
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#galerie">← Retour à la rue</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <span class="salle-entete__ch"><b>CH 01</b> · Galerie</span>
+</header>
+
+<main>
+  <section class="g-intro">
+    <h1 class="salle-titre">Galerie</h1>
+    <div class="g-intro__texte">
+      <p class="etiquette">Evan Art Point — Archives — Explicit Content</p>
+      <p>Les images qui étaient collées dans la rue, décrochées et punaisées ici, au sous-sol. <span class="accent">24</span> pièces, 01.2025 → 11.2025.</p>
+      <p class="a-faire">[Texte d'introduction à écrire avec Evan]</p>
+    </div>
+  </section>
+
+  <section class="mur" aria-label="Les œuvres">
+    <ul class="mur__liste" id="mur"></ul>
+  </section>
+</main>
+
+<dialog class="visionneuse" id="visionneuse" aria-label="Œuvre en grand">
+  <button type="button" class="visionneuse__fermer" id="vFermer" aria-label="Fermer">✕</button>
+  <button type="button" class="visionneuse__nav visionneuse__nav--g" id="vPrev" aria-label="Œuvre précédente">←</button>
+  <figure>
+    <img id="vImg" src="" alt="">
+    <figcaption class="cartel">
+      <span class="cartel__n" id="vN"></span>
+      <span class="cartel__titre" id="vTitre"></span>
+      <span class="cartel__meta" id="vMeta"></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="visionneuse__nav visionneuse__nav--d" id="vNext" aria-label="Œuvre suivante">→</button>
+</dialog>
+
+<footer class="pied"><span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span><span>Images : captures Instagram, usage interne</span></footer>
+<script src="js/commun.js"></script>
+<script src="js/galerie.js"></script>
+</body>
+</html>

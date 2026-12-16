@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borne d'arcade — Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/arcade.css">
+</head>
+<body class="p-arcade">
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#arcade">← Retour à la rue</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <span class="salle-entete__ch"><b>CH 02</b> · Borne d'arcade</span>
+</header>
+<main class="arcade">
+  <div class="borne">
+    <div class="borne__fronton"><span aria-label="Première ligne">PREMIERE LIGNE</span></div>
+    <div class="borne__ecran">
+      <canvas id="jeu" tabindex="0" aria-label="Jeu Première ligne : cliquer pour jouer au clavier"></canvas>
+    </div>
+    <div class="borne__pupitre" aria-hidden="true">
+      <span class="manette"></span>
+      <span class="bt bt--r"></span><span class="bt"></span><span class="bt"></span><span class="bt bt--r"></span>
+      <span class="fente">25¢</span>
+    </div>
+  </div>
+
+  <aside class="arcade__cote">
+    <section>
+      <h2 class="etiquette">Commandes</h2>
+      <dl class="touches">
+        <dt>Q / D ou ← →</dt><dd>se déplacer</dd>
+        <dt>Z, ↑ ou Espace</dt><dd>sauter</dd>
+        <dt>S ou ↓</dt><dd>s'accroupir · en l'air : annuler le saut</dd>
+        <dt>K ou Maj (maintenir)</dt><dd>garde du couvercle (2 impacts)</dd>
+        <dt>E</dt><dd>ramasser couvercle / grenade · relancer</dd>
+        <dt>F</dt><dd>désarmer un bouclier (30 d'adrénaline)</dd>
+        <dt>J</dt><dd>cri « ACAB » (50)</dd>
+        <dt>L</dt><dd>Rassemblement (100)</dd>
+        <dt>P / Échap</dt><dd>pause</dd>
+      </dl>
+    </section>
+    <section class="code" id="code" hidden>
+      <h2 class="etiquette">Ton code de réduction</h2>
+      <p class="code__valeur" id="codeValeur"></p>
+      <button type="button" id="copier">COPIER</button>
+      <p class="a-faire">Démo : ce code n'est relié à aucune boutique pour l'instant.</p>
+    </section>
+    <form class="nom" id="formNom" hidden>
+      <label for="nom" class="etiquette">Ton nom pour le classement · <span id="scoreFinal"></span></label>
+      <div><input id="nom" maxlength="8" autocomplete="off" spellcheck="false"><button type="submit">OK</button></div>
+    </form>
+    <section>
+      <h2 class="etiquette">Classement survie</h2>
+      <ol class="classement" id="classement"></ol>
+      <p class="a-faire">Classement local à ce navigateur pour l'instant (un vrai classement partagé demandera un serveur).</p>
+    </section>
+  </aside>
+</main>
+<footer class="pied"><span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span><span>CH 02 · Arcade · premier jet</span></footer>
+<script src="js/commun.js"></script>
+<script src="js/arcade.js"></script>
+</body>
+</html>

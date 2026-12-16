@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinéma — Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/salles.css">
+</head>
+<body class="p-cinema">
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#cinema">← Retour à la rue</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <span class="salle-entete__ch"><b>CH 04</b> · Cinéma</span>
+</header>
+<main class="cine">
+  <div class="cine__fronton">
+    <p class="etiquette">Ce soir · séance unique</p>
+    <h1 class="salle-titre">Le vlog</h1>
+  </div>
+  <div class="cine__salle">
+    <div class="cine__rideau cine__rideau--g" aria-hidden="true"></div>
+    <div class="cine__ecran">
+      <!-- EMPLACEMENT VIDÉO : mettre l'identifiant YouTube (vidéo « non répertoriée », pas « privée ») dans data-youtube -->
+      <div class="cine__video" id="video" data-youtube="">
+        <div class="cine__amorce" aria-hidden="true"><span>3</span></div>
+        <p class="cine__attente">BOBINE EN ATTENTE<br><small>Emplacement prêt pour la vidéo YouTube (non répertoriée)</small></p>
+      </div>
+    </div>
+    <div class="cine__rideau cine__rideau--d" aria-hidden="true"></div>
+  </div>
+  <div class="cine__sieges" aria-hidden="true"></div>
+  <p class="cine__lien"><a href="https://www.instagram.com/agir.dans.la.confusion/reel/Da3DYwIsx57/" target="_blank" rel="noopener">Voir le vlog sur Instagram ↗</a></p>
+</main>
+<footer class="pied"><span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span><span>CH 04 · Cinéma</span></footer>
+<script>
+(function () {
+  var v = document.getElementById('video'), id = v.dataset.youtube;
+  if (!id) return;
+  // youtube-nocookie : pas de cookie publicitaire tant que la vidéo n'est pas lancée
+  v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0&modestbranding=1" title="Vlog Agia" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+})();
+</script>
+</body>
+</html>

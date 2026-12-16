@@ -1,0 +1,53 @@
+/* Agia — maquette TV : base commune */
+:root {
+  --noir: #0b0b0c;
+  --nuit: #12141a;
+  --papier: #e8e4da;
+  --gris: #8d8a84;
+  --rouge: #c8201c;
+  --rouge-sombre: #6f1210;
+  --stencil: "Big Shoulders Stencil", "Arial Narrow", Impact, sans-serif;
+  --grotesk: "Space Grotesk", system-ui, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+  --vt: "VT323", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--noir); color: var(--papier); font-family: var(--grotesk); line-height: 1.45; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--rouge); color: #fff; padding: 8px 12px; font-family: var(--mono); }
+.skip:focus { top: 8px; }
+
+/* trame photocopie posée sur toutes les pages */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.07; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* en-tête des salles (pages d'onglet) */
+.salle-entete {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px clamp(14px, 3vw, 32px); background: rgba(11, 11, 12, 0.92); border-bottom: 1px solid #26262a;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.salle-entete__retour { text-decoration: none; display: inline-flex; gap: 10px; align-items: center; }
+.salle-entete__retour:hover { color: var(--rouge); }
+.salle-entete__logo { height: 34px; width: auto; }
+.salle-entete__ch { color: var(--gris); }
+.salle-entete__ch b { color: var(--rouge); font-weight: 700; }
+
+.salle-titre { font-family: var(--stencil); font-weight: 900; text-transform: uppercase; line-height: 0.85; letter-spacing: 0.01em; margin: 0; }
+.etiquette { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
+.accent { color: var(--rouge); }
+.a-faire { font-family: var(--mono); font-size: 12px; color: #9b7b3c; }
+
+.pied { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 18px clamp(14px, 3vw, 32px); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: #5d5b57; border-top: 1px solid #1d1d20; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

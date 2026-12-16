@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabine téléphonique — Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/salles.css">
+</head>
+<body class="p-cabine">
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#cabine">← Retour à la rue</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <span class="salle-entete__ch"><b>CH 03</b> · Cabine téléphonique</span>
+</header>
+<main class="c-rue">
+  <div class="cabine">
+    <div class="cabine__toit"><span>TÉLÉPHONE</span></div>
+    <div class="cabine__corps">
+      <div class="cabine__vitre cabine__vitre--g" aria-hidden="true"><span class="tag">AGIA</span><span class="sticker">EAP</span></div>
+      <div class="combine">
+        <div class="combine__ecran" id="ecran" aria-live="polite">COMPOSEZ<br>VOTRE RÉSEAU</div>
+        <div class="combine__reseaux">
+          <!-- HYPOTHÈSE : lien Instagram = @evan.art.point (déjà dans le site actuel), à confirmer -->
+          <a class="touche touche--rouge" data-appel="@EVAN.ART.POINT" href="https://www.instagram.com/evan.art.point/" target="_blank" rel="noopener">INSTAGRAM</a>
+          <a class="touche touche--vide" data-appel="LIGNE NON ATTRIBUÉE" href="#" aria-disabled="true">[RÉSEAU 2]</a>
+          <a class="touche touche--vide" data-appel="LIGNE NON ATTRIBUÉE" href="#" aria-disabled="true">[RÉSEAU 3]</a>
+          <a class="touche touche--vide" data-appel="LIGNE NON ATTRIBUÉE" href="#" aria-disabled="true">[CONTACT]</a>
+        </div>
+        <div class="combine__clavier" id="clavier" aria-label="Clavier (décoratif)"></div>
+        <div class="combine__fente" aria-hidden="true">TÉLÉCARTE ▸</div>
+      </div>
+      <div class="cabine__vitre cabine__vitre--d" aria-hidden="true"><span class="affichette">APPELS<br>GRATUITS<br>POUR TOUS</span></div>
+    </div>
+  </div>
+  <p class="a-faire c-note">[Liens des réseaux à fournir — seul Instagram est branché, sur @evan.art.point (hypothèse)]</p>
+</main>
+<footer class="pied"><span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span><span>CH 03 · Cabine</span></footer>
+<script>
+(function () {
+  var ecran = document.getElementById('ecran'), clavier = document.getElementById('clavier'), saisie = '';
+  '123456789*0#'.split('').forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'touche'; b.textContent = c;
+    b.addEventListener('click', function () { saisie = (saisie + c).slice(-10); ecran.textContent = saisie; });
+    clavier.appendChild(b);
+  });
+  document.querySelectorAll('[data-appel]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('aria-disabled')) e.preventDefault();
+      ecran.innerHTML = (a.getAttribute('aria-disabled') ? '' : 'APPEL EN COURS…<br>') + a.dataset.appel;
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Agia — maquette TV : galerie underground (sous-sol, béton, ampoules nues, scotch) */
+.p-galerie { background: #0f0f10; }
+.g-intro { display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 4vw, 60px); align-items: end; padding: clamp(30px, 6vw, 80px) clamp(14px, 4vw, 56px) 30px; }
+.g-intro .salle-titre { font-size: clamp(80px, 15vw, 220px); color: var(--papier); }
+.g-intro__texte { max-width: 520px; }
+.g-intro__texte p { margin: 0 0 10px; }
+
+.mur {
+  position: relative; padding: clamp(30px, 5vw, 70px) clamp(14px, 4vw, 56px) 90px;
+  background:
+    radial-gradient(ellipse 18% 40% at 18% 0%, rgba(255, 226, 170, 0.16), transparent 70%),
+    radial-gradient(ellipse 18% 40% at 50% 0%, rgba(255, 226, 170, 0.14), transparent 70%),
+    radial-gradient(ellipse 18% 40% at 82% 0%, rgba(255, 226, 170, 0.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),
+    linear-gradient(#1c1c1d, #141415);
+  border-top: 6px solid #060606;
+}
+/* ampoules nues */
+.mur::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 60px; pointer-events: none;
+  background:
+    radial-gradient(circle 7px at 18% 46px, #ffe7b5 60%, transparent 62%), linear-gradient(#444, #444) 18% 0 / 1px 40px no-repeat,
+    radial-gradient(circle 7px at 50% 46px, #ffe7b5 60%, transparent 62%), linear-gradient(#444, #444) 50% 0 / 1px 40px no-repeat,
+    radial-gradient(circle 7px at 82% 46px, #ffe7b5 60%, transparent 62%), linear-gradient(#444, #444) 82% 0 / 1px 40px no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 220, 150, 0.8)); }
+
+.mur__liste { list-style: none; margin: 40px auto 0; padding: 0; max-width: 1400px; columns: 4 240px; column-gap: clamp(26px, 3.4vw, 56px); }
+.piece { position: relative; break-inside: avoid; margin: 0 0 clamp(40px, 4vw, 64px); transform: translateY(var(--y)) rotate(var(--r)); transition: transform 0.25s; }
+.piece--s { width: 66%; } .piece--m { width: 84%; } .piece--l { width: 100%; }
+.piece:nth-child(even) { margin-left: auto; }
+.piece:hover { transform: translateY(calc(var(--y) - 4px)) rotate(0deg); z-index: 2; }
+.piece__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 14px 24px rgba(0,0,0,0.65), 0 2px 3px rgba(0,0,0,0.6); }
+.piece__btn img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: contrast(1.05) brightness(0.92); }
+.piece__btn:hover img { filter: none; }
+/* attaches : scotch, punaise, agrafes */
+.piece--scotch::before, .piece--scotch::after { content: ""; position: absolute; z-index: 2; width: 70px; height: 20px; background: rgba(205, 196, 172, 0.72); box-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+.piece--scotch::before { top: -8px; left: -18px; transform: rotate(-38deg); }
+.piece--scotch::after { top: -8px; right: -18px; transform: rotate(36deg); }
+.piece--punaise::before { content: ""; position: absolute; z-index: 2; top: 8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f05a50, var(--rouge) 50%, #5a0b09); box-shadow: 1px 3px 3px rgba(0,0,0,0.6); }
+.piece--agrafe::before, .piece--agrafe::after { content: ""; position: absolute; z-index: 2; top: 6px; width: 14px; height: 3px; background: #b9bcc0; box-shadow: 0 1px 1px #000; }
+.piece--agrafe::before { left: 8px; } .piece--agrafe::after { right: 8px; }
+.piece__cartel { margin: 10px 0 0; display: inline-block; padding: 4px 7px; background: var(--papier); color: #111; font-family: var(--mono); font-size: 11px; transform: rotate(calc(var(--r) * -1.5)); box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.piece__cartel b { color: var(--rouge); }
+.piece__cartel span { color: #666; }
+
+.visionneuse { max-width: min(92vw, 900px); padding: 0; border: 0; background: transparent; color: var(--papier); overflow: visible; }
+.visionneuse::backdrop { background: rgba(5, 5, 6, 0.93); }
+.visionneuse figure { margin: 0; }
+.visionneuse img { max-height: 78vh; width: auto; margin: 0 auto; box-shadow: 0 20px 60px #000; }
+.cartel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 14px; font-family: var(--mono); font-size: 13px; }
+.cartel__n { color: var(--rouge); font-weight: 700; }
+.cartel__titre { font-family: var(--stencil); font-weight: 900; font-size: 28px; letter-spacing: 0.02em; }
+.cartel__meta { color: var(--gris); }
+.visionneuse__fermer, .visionneuse__nav { position: fixed; z-index: 3; width: 48px; height: 48px; border: 1px solid #333; background: #0b0b0c; cursor: pointer; font-family: var(--mono); font-size: 18px; }
+.visionneuse__fermer { top: 16px; right: 16px; }
+.visionneuse__nav { top: 50%; margin-top: -24px; }
+.visionneuse__nav--g { left: 16px; } .visionneuse__nav--d { right: 16px; }
+.visionneuse__fermer:hover, .visionneuse__nav:hover { border-color: var(--rouge); color: var(--rouge); }
+@media (max-width: 700px) {
+  .g-intro { grid-template-columns: 1fr; }
+  .mur__liste { columns: 2 140px; }
+}

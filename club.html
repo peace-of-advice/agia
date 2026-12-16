@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boîte de nuit — Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/salles.css">
+</head>
+<body class="p-club">
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#club">← Retour à la rue</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <span class="salle-entete__ch"><b>CH 05</b> · Boîte de nuit</span>
+</header>
+<main class="club">
+  <div class="club__faisceaux" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="club__entree">
+    <p class="etiquette">Sous-sol · porte rouge · 23h — 6h</p>
+    <h1 class="salle-titre">La Boîte</h1>
+  </section>
+  <section class="radio" aria-label="Radio underground">
+    <div class="radio__poste">
+      <div class="radio__cadran"><span class="radio__freq" id="freq">88.6</span><span class="radio__fm">FM · RADIO SOUS-SOL</span></div>
+      <div class="radio__eq" id="eq" aria-hidden="true"></div>
+      <div class="radio__commandes">
+        <button type="button" class="radio__play" id="play" aria-pressed="false">▶ ÉCOUTER</button>
+        <span class="radio__statut" id="statut">Hors antenne</span>
+      </div>
+    </div>
+    <p class="a-faire">[Flux audio à brancher : lien de stream ou playlist (SoundCloud, Mixcloud…) à définir]</p>
+  </section>
+  <section class="exclus" aria-label="Exclusivités">
+    <h2 class="salle-titre exclus__titre">Exclus</h2>
+    <ul>
+      <li class="flyer"><span class="flyer__n">EXCLU 01</span><span class="flyer__t">[Titre]</span><span class="flyer__scotch">BIENTÔT</span></li>
+      <li class="flyer"><span class="flyer__n">EXCLU 02</span><span class="flyer__t">[Titre]</span><span class="flyer__scotch">BIENTÔT</span></li>
+      <li class="flyer"><span class="flyer__n">EXCLU 03</span><span class="flyer__t">[Titre]</span><span class="flyer__scotch">BIENTÔT</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="pied"><span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span><span>CH 05 · La Boîte</span></footer>
+<script>
+(function () {
+  var eq = document.getElementById('eq'), play = document.getElementById('play'), st = document.getElementById('statut');
+  for (var i = 0; i < 24; i++) { var b = document.createElement('i'); b.style.animationDelay = (-(i * 0.37) % 1.3) + 's'; eq.appendChild(b); }
+  play.addEventListener('click', function () {
+    var on = play.getAttribute('aria-pressed') !== 'true';
+    play.setAttribute('aria-pressed', on); play.textContent = on ? '■ COUPER' : '▶ ÉCOUTER';
+    st.textContent = on ? 'Démo visuelle — aucun son branché' : 'Hors antenne';
+    document.body.classList.toggle('is-live', on);
+  });
+})();
+</script>
+</body>
+</html>

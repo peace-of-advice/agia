@@ -1,0 +1,82 @@
+/* Agia — maquette TV : cabine, cinéma, boîte de nuit */
+
+/* ---------- CABINE ---------- */
+.p-cabine { background: radial-gradient(ellipse 50% 60% at 50% 40%, #1d232b, #0b0c0e 70%); }
+.c-rue { min-height: calc(100vh - 120px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 16px; }
+.cabine { width: min(760px, 100%); filter: drop-shadow(0 30px 50px #000); }
+.cabine__toit { height: 54px; display: grid; place-items: center; background: linear-gradient(#2d3036, #1c1e22); border-radius: 6px 6px 0 0; border-bottom: 3px solid #0a0a0b; }
+.cabine__toit span { font-family: var(--stencil); font-weight: 900; font-size: 30px; letter-spacing: 0.12em; color: #f4efe3; text-shadow: 0 0 12px rgba(255, 245, 220, 0.6); }
+.cabine__corps { display: grid; grid-template-columns: 1fr minmax(260px, 1.3fr) 1fr; gap: 10px; padding: 10px; background: #26292e; border: 6px solid #1a1c1f; border-top: 0; }
+.cabine__vitre { position: relative; min-height: 420px; background: linear-gradient(160deg, rgba(150, 175, 195, 0.14), rgba(40, 50, 60, 0.25) 60%), #111418; border: 4px solid #1a1c1f; overflow: hidden; }
+.cabine__vitre .tag { position: absolute; left: 10%; top: 30%; font-family: var(--stencil); font-size: 56px; color: rgba(200, 32, 28, 0.55); transform: rotate(-12deg); }
+.cabine__vitre .sticker { position: absolute; right: 12%; bottom: 18%; background: var(--papier); color: #111; font-family: var(--mono); font-weight: 700; padding: 4px 8px; transform: rotate(6deg); }
+.cabine__vitre .affichette { position: absolute; left: 12%; top: 16%; right: 12%; padding: 12px; background: #e9e5da; color: #111; font-family: var(--stencil); font-weight: 900; font-size: 26px; line-height: 0.95; transform: rotate(3deg); box-shadow: 0 4px 8px rgba(0,0,0,0.6); }
+.combine { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: linear-gradient(#3b3f46, #24272c); border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -4px 10px rgba(0,0,0,0.5); }
+.combine__ecran { min-height: 64px; padding: 10px 12px; background: #8fa58a; color: #17210f; font-family: var(--vt); font-size: 26px; line-height: 1; box-shadow: inset 0 3px 8px rgba(0,0,0,0.5); text-transform: uppercase; }
+.combine__reseaux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.combine__clavier { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.touche { display: grid; place-items: center; min-height: 44px; padding: 6px; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 13px; color: #e8e4da;
+  background: linear-gradient(#5a5e66, #3a3d43); box-shadow: 0 3px 0 #16171a, inset 0 1px 0 rgba(255,255,255,0.15); }
+.touche:active { transform: translateY(2px); box-shadow: 0 1px 0 #16171a; }
+.touche--rouge { background: linear-gradient(#b8231e, #741411); }
+.touche--vide { color: #8f8a80; cursor: not-allowed; }
+.combine__fente { align-self: center; padding: 6px 14px; border-radius: 4px; background: #121316; font-family: var(--mono); font-size: 11px; color: #777; letter-spacing: 0.1em; }
+.c-note { margin-top: 24px; }
+@media (max-width: 700px) { .cabine__corps { grid-template-columns: 1fr; } .cabine__vitre { display: none; } }
+
+/* ---------- CINÉMA ---------- */
+.p-cinema { background: #070606; }
+.cine { padding: 0 clamp(10px, 3vw, 40px) 40px; }
+.cine__fronton { text-align: center; padding: 36px 0 24px; }
+.cine__fronton .salle-titre { font-size: clamp(64px, 11vw, 150px); color: var(--papier); text-shadow: 0 0 30px rgba(230, 194, 122, 0.25); }
+.cine__salle { display: grid; grid-template-columns: minmax(40px, 9%) 1fr minmax(40px, 9%); max-width: 1300px; margin: 0 auto; align-items: stretch; }
+.cine__rideau { background: repeating-linear-gradient(90deg, #4a0b0a 0 14px, #6e1311 14px 24px, #3a0807 24px 34px); box-shadow: inset 0 -40px 60px rgba(0,0,0,0.7); }
+.cine__rideau--g { border-radius: 0 0 40% 0; } .cine__rideau--d { border-radius: 0 0 0 40%; }
+.cine__ecran { padding: 18px; background: #0d0c0b; }
+.cine__video { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(ellipse at 50% 45%, #2a2824, #0b0a09 75%); box-shadow: 0 0 80px rgba(230, 220, 190, 0.08); overflow: hidden; }
+.cine__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cine__amorce { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0.25; }
+.cine__amorce::before { content: ""; position: absolute; width: 38%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #d8d2c4; box-shadow: 0 0 0 18px rgba(216,210,196,0.12); }
+.cine__amorce::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #d8d2c4; box-shadow: 0 0 0 0 transparent; }
+.cine__amorce span { font-family: var(--stencil); font-weight: 900; font-size: clamp(60px, 12vw, 160px); color: #d8d2c4; }
+.cine__attente { position: absolute; left: 0; right: 0; bottom: 8%; margin: 0; text-align: center; font-family: var(--vt); font-size: clamp(22px, 2.6vw, 36px); color: #d8d2c4; letter-spacing: 0.08em; }
+.cine__attente small { font-family: var(--mono); font-size: 12px; color: var(--gris); letter-spacing: 0; }
+.cine__sieges { height: 90px; max-width: 1300px; margin: -10px auto 0; background:
+  radial-gradient(ellipse 22px 30px at 50% 100%, #000 96%, transparent) 0 30px / 52px 60px repeat-x,
+  radial-gradient(ellipse 24px 34px at 50% 100%, #050404 96%, transparent) 26px 50px / 52px 60px repeat-x; }
+.cine__lien { text-align: center; font-family: var(--mono); font-size: 13px; }
+.cine__lien a:hover { color: var(--rouge); }
+
+/* ---------- BOÎTE DE NUIT ---------- */
+.p-club { background: #050405; overflow-x: hidden; }
+.club { position: relative; padding: 0 clamp(14px, 4vw, 56px) 60px; isolation: isolate; }
+.club__faisceaux { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.club__faisceaux i { position: absolute; top: -10%; width: 40vw; height: 130%; opacity: 0.16; filter: blur(8px);
+  background: linear-gradient(rgba(200, 32, 28, 0.9), transparent 75%); clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: balaye 11s ease-in-out infinite alternate; }
+.club__faisceaux i:nth-child(1) { left: 0; animation-delay: -2s; }
+.club__faisceaux i:nth-child(2) { left: 30vw; animation-duration: 14s; opacity: 0.1; }
+.club__faisceaux i:nth-child(3) { right: 0; animation-delay: -6s; }
+@keyframes balaye { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.club__entree { padding: 50px 0 30px; }
+.club__entree .salle-titre { font-size: clamp(80px, 15vw, 210px); color: var(--rouge); text-shadow: 0 0 40px rgba(200, 32, 28, 0.35); }
+.radio { max-width: 760px; }
+.radio__poste { padding: 20px; background: linear-gradient(#1a1718, #0e0c0d); border: 1px solid #2c2526; border-radius: 10px; box-shadow: 0 20px 40px #000; }
+.radio__cadran { display: flex; align-items: baseline; gap: 14px; padding: 10px 14px; background: #1a0605; border: 1px solid #3a0c0b; }
+.radio__freq { font-family: var(--vt); font-size: 64px; line-height: 1; color: #ff4a3d; text-shadow: 0 0 12px rgba(255, 74, 61, 0.7); }
+.radio__fm { font-family: var(--mono); font-size: 12px; color: #c67b74; letter-spacing: 0.12em; }
+.radio__eq { display: flex; align-items: flex-end; gap: 4px; height: 80px; margin: 16px 0; }
+.radio__eq i { flex: 1; height: 8%; background: linear-gradient(var(--rouge), #3a0807); }
+.is-live .radio__eq i { animation: eq 1.3s ease-in-out infinite alternate; }
+@keyframes eq { 0% { height: 10%; } 30% { height: 85%; } 60% { height: 35%; } 100% { height: 65%; } }
+.radio__commandes { display: flex; align-items: center; gap: 16px; }
+.radio__play { padding: 12px 22px; border: 0; cursor: pointer; background: var(--rouge); color: #fff; font-family: var(--mono); font-weight: 700; letter-spacing: 0.08em; }
+.radio__statut { font-family: var(--mono); font-size: 12px; color: var(--gris); }
+.exclus { margin-top: 60px; }
+.exclus__titre { font-size: clamp(50px, 7vw, 90px); color: var(--papier); margin-bottom: 20px; }
+.exclus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.flyer { position: relative; aspect-ratio: 3 / 4; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; background: #111; border: 1px solid #2a2a2c; overflow: hidden;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px); }
+.flyer:nth-child(2) { transform: rotate(1.5deg); } .flyer:nth-child(3) { transform: rotate(-1deg); }
+.flyer__n { font-family: var(--mono); font-size: 12px; color: var(--rouge); letter-spacing: 0.12em; }
+.flyer__t { font-family: var(--stencil); font-weight: 900; font-size: 40px; line-height: 1; }
+.flyer__scotch { position: absolute; top: 38%; left: -10%; right: -10%; padding: 8px 0; text-align: center; transform: rotate(-14deg); background: #d9c94a; color: #111; font-family: var(--stencil); font-weight: 900; font-size: 26px; letter-spacing: 0.3em; }

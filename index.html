@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agia — la rue</title>
+<meta name="description" content="Agia (Evan Art Point) — maquette : la rue de Paris dans une télévision, derrière une vitrine brisée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/accueil.css">
+</head>
+<body class="p-accueil">
+
+<a class="skip" href="#chaines">Aller au menu des onglets</a>
+
+<main>
+  <!-- 01 · LA VITRINE BRISÉE : la télévision au milieu, la rue 3D dedans -->
+  <section class="devanture" aria-label="Vitrine Agia">
+    <div class="enseigne" aria-hidden="true">
+      <img src="assets/marque/Logo_Agia_blanc.svg" alt="">
+    </div>
+
+    <div class="vitrine">
+      <div class="vitrine__fond" aria-hidden="true"></div>
+      <div class="vitrine__etagere" aria-hidden="true"></div>
+
+      <!-- la télévision -->
+      <div class="tv">
+        <div class="tv__antenne" aria-hidden="true"><i></i><i></i></div>
+        <div class="tv__caisse">
+          <div class="tv__cadre">
+            <div class="tv__ecran" id="street" role="img" aria-label="La rue de Paris, de nuit, vue sur une vieille télévision. Chaque affiche mène à un onglet du site.">
+              <div class="tv__repli" id="tvFallback">
+                <p>RUE INDISPONIBLE<br>(WebGL absent)</p>
+              </div>
+              <div class="tv__osd" aria-hidden="true">
+                <span class="tv__ch" id="osdCh">CH 01</span>
+                <span class="tv__nom" id="osdNom">GALERIE</span>
+              </div>
+              <div class="tv__entrer" id="osdEntrer" aria-hidden="true">▶ ENTRER</div>
+              <div class="tv__reflet" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="tv__panneau">
+            <div class="tv__marque" aria-hidden="true">AGIA·VISION</div>
+            <div class="tv__hp" aria-hidden="true"></div>
+            <div class="tv__boutons">
+              <button type="button" class="tv__bouton" id="chPrev" aria-label="Chaîne précédente"><span>CH −</span></button>
+              <button type="button" class="tv__bouton" id="chNext" aria-label="Chaîne suivante"><span>CH +</span></button>
+              <a class="tv__bouton tv__bouton--entrer" id="chGo" href="galerie.html"><span>ENTRER</span></a>
+            </div>
+            <div class="tv__voyant" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="tv__pied" aria-hidden="true"></div>
+      </div>
+
+      <!-- le verre brisé (par-dessus, ne bloque pas les clics) -->
+      <svg class="vitrine__verre" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true" id="verre"></svg>
+      <img class="vitrine__sticker" src="assets/marque/Tampon_EAP_Archives.svg" alt="" aria-hidden="true">
+      <div class="vitrine__scotch" aria-hidden="true"></div>
+    </div>
+    <div class="trottoir" aria-hidden="true"></div>
+
+    <nav class="chaines" id="chaines" aria-label="Onglets du site">
+      <ol id="listeChaines"></ol>
+      <p class="chaines__aide">← → pour zapper · Entrée pour entrer · ou cliquer sur l'écran</p>
+    </nav>
+  </section>
+
+  <!-- 02 · BOUTIQUE : en bas de page pour l'instant, à retravailler -->
+  <section class="boutique" id="boutique" aria-label="Boutique">
+    <a href="#boutique" class="boutique__bandeau">
+      <span class="boutique__defile" aria-hidden="true">ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ </span>
+      <span class="visually-hidden">Boutique — All available</span>
+    </a>
+    <p class="boutique__note">[Boutique — à retravailler plus tard]</p>
+  </section>
+</main>
+
+<footer class="pied">
+  <span>EVAN ART POINT — ARCHIVES — EXPLICIT CONTENT</span>
+  <span>Maquette de travail · 16.12.2026</span>
+</footer>
+
+<script src="js/commun.js"></script>
+<script src="js/accueil.js"></script>
+<script type="module" src="js/rue3d-tv.js"></script>
+</body>
+</html>
