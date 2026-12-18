@@ -377,7 +377,7 @@ function init() {
       cx = P.p.x + P.n.x * D * cosT - P.s.u.x * D * Math.sin(th);
       cz = P.p.y + P.n.y * D * cosT - P.s.u.y * D * Math.sin(th);
     }
-    var s = project(cx, cz), b = at(s), nx = b.tz, nz = -b.tx;
+    var s = project(cx, cz), b = frameAt(s), nx = b.nx, nz = b.nz;
     var l = (cx - b.x) * nx + (cz - b.z) * nz;
     return {
       s: s, l: l, cx: cx - (b.x + nx * l), cz: cz - (b.z + nz * l),
@@ -387,6 +387,12 @@ function init() {
   }
   var views = posters.map(function (p, k) { return view(k); });
 
+  // repère le long du trajet, lissé sur 14 m : aux angles de rue, la normale tourne en douceur au lieu de pivoter
+  // d'un coup (avec une caméra loin du trajet, ce pivot faisait sauter l'image juste avant d'arriver à la cabine)
+  function frameAt(s) {
+    var b = at(s), p = at(s - 700), q = at(s + 700), tx = q.x - p.x, tz = q.z - p.z, L = Math.hypot(tx, tz) || 1;
+    return { x: (p.x + q.x + 2 * b.x) / 4, z: (p.z + q.z + 2 * b.z) / 4, nx: tz / L, nz: -tx / L };
+  }
   function lerpAngle(a, b, t) {
     var d = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
     return a + d * t;
@@ -394,7 +400,7 @@ function init() {
   // état de la caméra entre deux points de vue (e : avancement 0 → 1, déjà adouci)
   function camAt(F, G, e) {
     var ds = G.s - F.s, far = Math.abs(ds) > 1800;
-    var s = F.s + ds * e, b = at(s), nx = b.tz, nz = -b.tx;
+    var s = F.s + ds * e, b = frameAt(s), nx = b.nx, nz = b.nz;
     var bump = Math.sin(Math.PI * e);
     var l = (F.l + (G.l - F.l) * e) * (1 - (far ? 0.75 : 0.35) * bump);
     var cx = F.cx + (G.cx - F.cx) * e, cz = F.cz + (G.cz - F.cz) * e;
@@ -961,7 +967,7 @@ function init() {
   };
   if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(warm, warm); else { renderer.compile(scene, camera); warm(); }
   setTimeout(idleLoad, 3200);                // après le zoom d'arrivée : rien de lourd pendant l'animation
-  if (/[?&]debug\b/.test(location.search)) window.__rue3d = { lists: Object.keys(lists).map(function (k) { return k + ':' + lists[k].length; }).join(' '), THREE: THREE, scene: scene, camera: camera, renderer: renderer, nodes: nodes, path: path };
+  if (/[?&]debug\b/.test(location.search)) window.__rue3d = { camAt: camAt, views: views, ease: easeInOut, lists: Object.keys(lists).map(function (k) { return k + ':' + lists[k].length; }).join(' '), THREE: THREE, scene: scene, camera: camera, renderer: renderer, nodes: nodes, path: path };
 
   /* ---------- Utilitaires ---------- */
   function lathe(pts, seg) { return new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), seg); }
