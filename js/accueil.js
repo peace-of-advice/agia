@@ -126,7 +126,7 @@
     if (k === cur && engine) return;
     cur = k;
     osd(k);
-    $('osdEntrer').classList.remove('is-on');
+    $('osdEntrer') && $('osdEntrer').classList.remove('is-on');
     if (history.replaceState) history.replaceState(null, '', '#' + O[k].id);
     if (engine) engine.goTo(k);
   }
@@ -134,9 +134,9 @@
   window.AgiaArchives = {
     works: works,
     current: function () { return cur; },
-    attach: function (e) { engine = e; document.body.classList.add('has-3d'); e.goTo(cur, true); $('osdEntrer').classList.add('is-on'); },
+    attach: function (e) { engine = e; document.body.classList.add('has-3d'); e.goTo(cur, true); $('osdEntrer') && $('osdEntrer').classList.add('is-on'); },
     detach: function () { engine = null; document.body.classList.remove('has-3d'); },
-    arrived: function (k) { if (k === cur) $('osdEntrer').classList.add('is-on'); }
+    arrived: function (k) { if (k === cur) $('osdEntrer') && $('osdEntrer').classList.add('is-on'); }
   };
 
   // liste des chaînes (menu accessible, sert aussi sans WebGL)
