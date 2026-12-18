@@ -21,7 +21,7 @@ var RED = '#c8201c', PAPIER = '#e8e4da', NOIR = '#0b0b0c';
 export var LIEUX = {
   galerie: { w: 980, D: 1500, y: 250, lamp: '#ffe6c4', li: 0.7, hole: [-420, 420, 400], door: [309, 200] },
   arcade: { w: 980, D: 1500, y: 250, lamp: '#ff5a48', li: 0.6, hole: [-420, 420, 380], door: [309, 340] },
-  cabine: { w: 130, D: 700, y: 150, out: 175, turn: 32, lamp: '#dfe8f0', li: 0.25, door: [0, -10] },
+  cabine: { w: 130, D: 700, y: 150, out: 175, turn: 32, lamp: '#c9c2bd', li: 0.16, door: [0, -10] },
   cinema: { w: 1040, D: 1650, y: 290, lamp: '#ffc77a', li: 0.85, hole: [-200, 200, 330], door: [0, 360] },
   club: { w: 820, D: 1450, y: 230, lamp: '#ff2a1c', li: 0.45, hole: [-95, 95, 280], door: [0, 300] }
 };
@@ -375,39 +375,33 @@ var BUILD = {
     k.box(1000, 8, 40, 0, T + 144, 14, paint);
   },
 
-  /* ---------- CABINE TÉLÉPHONIQUE : modèle des rues de Paris (France Télécom, années 90) ----------
-   * montants en alu, vitres sur les quatre faces coupées par une traverse, soubassement plein,
-   * bandeau blanc « TÉLÉPHONE » en bleu sur le toit, publiphone à carte gris-bleu au fond */
+  /* ---------- CABINE TÉLÉPHONIQUE : modèle des rues de Paris (années 90), aux couleurs d'Agia ----------
+   * montants en acier sombre, vitres sur les quatre faces coupées par une traverse, soubassement plein,
+   * bandeau noir sur le toit avec « TÉLÉPHONE » en néon rouge qui grésille et clignote, publiphone à carte au fond */
   cabine: function (k) {
     var THREE = k.THREE, y0 = 17, H = 236;                // sur le trottoir
-    var alu = k.std('#a3aab1', { metalness: 0.8, roughness: 0.32 });
-    var grey = k.std('#6b737b', { metalness: 0.5, roughness: 0.5 });
-    var BLUE = '#1f3f94';
-    k.box(126, 8, 126, 0, y0, 0, k.std('#3a3d41', { metalness: 0.4, roughness: 0.6 }));
-    [[-56, -56], [56, -56], [-56, 56], [56, 56]].forEach(function (p) { k.box(9, H, 9, p[0], y0 + 8, p[1], alu); });
+    var acier = k.std('#3b3e42', { metalness: 0.75, roughness: 0.38 });
+    var sombre = k.std('#24272a', { metalness: 0.5, roughness: 0.55 });
+    var NEON = '#ff2a1f';
+    k.box(126, 8, 126, 0, y0, 0, k.std('#2a2c2f', { metalness: 0.4, roughness: 0.6 }));
+    [[-56, -56], [56, -56], [-56, 56], [56, 56]].forEach(function (p) { k.box(9, H, 9, p[0], y0 + 8, p[1], acier); });
     // soubassement plein sur trois faces (la porte, côté rue, est vitrée jusqu'en bas)
-    k.box(104, 44, 3, 0, y0 + 8, -55, grey); k.box(3, 44, 104, -55, y0 + 8, 0, grey); k.box(3, 44, 104, 55, y0 + 8, 0, grey);
-    // traverses : bas, milieu (appui), haut
+    k.box(104, 44, 3, 0, y0 + 8, -55, sombre); k.box(3, 44, 104, -55, y0 + 8, 0, sombre); k.box(3, 44, 104, 55, y0 + 8, 0, sombre);
     [y0 + 52, y0 + 150, y0 + H + 4].forEach(function (yy) {
-      k.box(104, 5, 5, 0, yy - 5, -56, alu); k.box(104, 5, 5, 0, yy - 5, 56, alu);
-      k.box(5, 5, 104, -56, yy - 5, 0, alu); k.box(5, 5, 104, 56, yy - 5, 0, alu);
+      k.box(104, 5, 5, 0, yy - 5, -56, acier); k.box(104, 5, 5, 0, yy - 5, 56, acier);
+      k.box(5, 5, 104, -56, yy - 5, 0, acier); k.box(5, 5, 104, 56, yy - 5, 0, acier);
     });
-    // vitres (verre légèrement sali, un tag et un autocollant sur la porte)
+    // vitres salies, un autocollant EAP discret sur la porte
     var glassT = k.ctex(256, 512, function (x, w, h) {
-      x.fillStyle = 'rgba(160,178,192,0.13)'; x.fillRect(0, 0, w, h);
-      grime(x, w, h, 3, 0.16);
-      x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(30, 0, 5, h); x.fillRect(44, 0, 2, h);
+      x.fillStyle = 'rgba(150,150,155,0.13)'; x.fillRect(0, 0, w, h);
+      grime(x, w, h, 3, 0.2);
+      x.fillStyle = 'rgba(255,255,255,0.12)'; x.fillRect(30, 0, 5, h); x.fillRect(44, 0, 2, h);
     }, true);
     var doorT = k.ctex(256, 512, function (x, w, h) {
-      x.fillStyle = 'rgba(160,178,192,0.13)'; x.fillRect(0, 0, w, h);
-      grime(x, w, h, 5, 0.18);
-      // pictogramme bleu du combiné, en haut de la porte
-      x.fillStyle = BLUE; x.fillRect(w - 78, 22, 56, 56);
-      x.strokeStyle = '#fff'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(w - 50, 58, 16, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
-      x.fillStyle = '#fff'; x.fillRect(w - 70, 52, 10, 12); x.fillRect(w - 40, 52, 10, 12);
-      x.save(); x.translate(56, 400); x.rotate(-0.2); x.font = '900 70px ' + STENCIL; x.fillStyle = 'rgba(200,32,28,0.75)'; x.fillText('AGIA', 0, 0); x.restore();
-      x.fillStyle = PAPIER; x.fillRect(150, 300, 70, 34); x.fillStyle = '#111'; x.font = '700 18px ' + MONO; x.fillText('EAP', 166, 324);
-      x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(30, 0, 5, h);
+      x.fillStyle = 'rgba(150,150,155,0.13)'; x.fillRect(0, 0, w, h);
+      grime(x, w, h, 5, 0.22);
+      x.fillStyle = PAPIER; x.fillRect(150, 300, 70, 34); x.fillStyle = '#111'; x.font = '700 18px ' + MONO; x.textAlign = 'left'; x.fillText('EAP', 166, 324);
+      x.fillStyle = 'rgba(255,255,255,0.12)'; x.fillRect(30, 0, 5, h);
     }, true);
     function pane(t, w, h, x, y, z, ry) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.05, metalness: 0.3, side: THREE.DoubleSide }));
@@ -415,47 +409,59 @@ var BUILD = {
     }
     pane(glassT, 104, H - 52, 0, y0 + 52, -55, Math.PI); pane(glassT, 104, H - 52, -55, y0 + 52, 0, -Math.PI / 2); pane(glassT, 104, H - 52, 55, y0 + 52, 0, Math.PI / 2);
     pane(doorT, 104, H - 4, 0, y0 + 8, 55, 0);
-    // poignée verticale de la porte
-    k.box(4, 80, 4, 40, y0 + 90, 61, alu); k.box(4, 4, 6, 40, y0 + 92, 58, alu); k.box(4, 4, 6, 40, y0 + 166, 58, alu);
-    // bandeau du toit : blanc, « TÉLÉPHONE » en bleu, filet bleu dessous, éclairé de l'intérieur
+    k.box(4, 80, 4, 40, y0 + 90, 61, acier); k.box(4, 4, 6, 40, y0 + 92, 58, acier); k.box(4, 4, 6, 40, y0 + 166, 58, acier);
+    // bandeau du toit : caisson noir, lettres en tube néon rouge (texture émissive : le noir reste éteint)
     var roofT = k.ctex(512, 140, function (x, w, h) {
-      x.fillStyle = '#f2f4f5'; x.fillRect(0, 0, w, h);
-      x.fillStyle = BLUE; x.fillRect(0, h - 16, w, 16);
-      // combiné stylisé à gauche
-      x.strokeStyle = BLUE; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.arc(64, 74, 28, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
-      x.fillStyle = BLUE; x.fillRect(30, 66, 18, 20); x.fillRect(80, 66, 18, 20);
-      x.textAlign = 'left'; x.textBaseline = 'middle';
-      fit(x, 'TÉLÉPHONE', '700 #px ' + GROT, w - 150, 74); x.letterSpacing = '4px'; x.fillText('TÉLÉPHONE', 122, h / 2 - 4); x.letterSpacing = '0px';
+      x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '500 64px ' + GROT; x.letterSpacing = '6px';
+      x.shadowColor = NEON; x.shadowBlur = 18; x.strokeStyle = NEON; x.lineWidth = 5; x.lineJoin = 'round';
+      x.strokeText('TÉLÉPHONE', w / 2, h / 2 + 2);
+      x.shadowBlur = 0; x.strokeStyle = '#ffd2cc'; x.lineWidth = 1.6; x.strokeText('TÉLÉPHONE', w / 2, h / 2 + 2);
+      x.letterSpacing = '0px';
     });
-    var roofSide = k.lit(roofT, 1.1), roofTop = k.std('#8f969d', { metalness: 0.7, roughness: 0.4 });
-    var roof = new THREE.Mesh(new THREE.BoxGeometry(124, 34, 124), [roofSide, roofSide, roofTop, roofTop, roofSide, roofSide]);
+    var neon = new THREE.MeshStandardMaterial({ color: '#0b0b0c', emissive: '#ffffff', emissiveMap: roofT, emissiveIntensity: 3, roughness: 0.5 });
+    var roofTop = k.std('#2e3134', { metalness: 0.7, roughness: 0.45 });
+    var roof = new THREE.Mesh(new THREE.BoxGeometry(124, 34, 124), [neon, neon, roofTop, roofTop, neon, neon]);
     roof.position.set(0, y0 + H + 4 + 17, 0); k.g.add(roof);
     k.box(134, 5, 134, 0, y0 + H + 38, 0, roofTop);
-    // plafonnier
-    k.box(70, 3, 70, 0, y0 + H - 4, 0, k.std('#fff', { emissive: '#eaf3ff', emissiveIntensity: 3 }));
-    // publiphone à carte, sur la paroi du fond
+    // plafonnier faible, un peu rosé
+    var plaf = k.std('#000', { emissive: '#ffb8ae', emissiveIntensity: 1.2 });
+    k.box(70, 3, 70, 0, y0 + H - 4, 0, plaf);
+    // publiphone à carte, gris anthracite, filet rouge
     var phoneT = k.ctex(256, 384, function (x, w, h) {
-      x.fillStyle = '#56687c'; x.fillRect(0, 0, w, h);
-      x.fillStyle = BLUE; x.fillRect(0, 0, w, 40); x.fillStyle = '#fff'; x.font = '700 22px ' + GROT; x.textAlign = 'center'; x.fillText('TÉLÉCARTE', w / 2, 28);
-      x.fillStyle = '#9fb59a'; x.fillRect(36, 60, 184, 54);                       // écran à cristaux liquides
+      x.fillStyle = '#3a3d41'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#1c1d1f'; x.fillRect(0, 0, w, 40); x.fillStyle = '#c8302a'; x.fillRect(0, 38, w, 3);
+      x.fillStyle = '#d9d6cf'; x.font = '700 22px ' + GROT; x.textAlign = 'center'; x.fillText('TÉLÉCARTE', w / 2, 28);
+      x.fillStyle = '#7e8c78'; x.fillRect(36, 60, 184, 54);
       x.fillStyle = '#1d2a18'; x.font = '24px ' + VT; x.fillText('INSÉREZ', w / 2, 84); x.fillText('VOTRE CARTE', w / 2, 106);
       for (var i = 0; i < 12; i++) {
         var cx = 78 + (i % 3) * 50, cy = 150 + Math.floor(i / 3) * 40;
-        x.fillStyle = '#c9ced3'; x.fillRect(cx - 18, cy - 14, 36, 28);
-        x.fillStyle = '#1b1f24'; x.font = '700 18px ' + MONO; x.fillText('123456789*0#'[i], cx, cy + 6);
+        x.fillStyle = '#9a9ea3'; x.fillRect(cx - 18, cy - 14, 36, 28);
+        x.fillStyle = '#16181b'; x.font = '700 18px ' + MONO; x.fillText('123456789*0#'[i], cx, cy + 6);
       }
-      x.fillStyle = '#ffd200'; x.fillRect(60, 318, 136, 8);                        // fente de la carte
-      x.fillStyle = '#16191d'; x.fillRect(64, 320, 128, 4);
+      x.fillStyle = '#16191d'; x.fillRect(64, 318, 128, 8);
     });
-    k.box(44, 70, 16, 4, y0 + 104, -46, k.std('#4a5b6e', { metalness: 0.5, roughness: 0.45 }));
-    k.plane(44, 70, 4, y0 + 104, -37.9, k.lit(phoneT, 0.45, { roughness: 0.4 }));
-    // combiné noir dans son crochet, cordon blindé (métal)
-    k.box(8, 6, 10, -24, y0 + 162, -44, grey);
+    k.box(44, 70, 16, 4, y0 + 104, -46, sombre);
+    k.plane(44, 70, 4, y0 + 104, -37.9, k.lit(phoneT, 0.35, { roughness: 0.4 }));
+    k.box(8, 6, 10, -24, y0 + 162, -44, sombre);
     k.box(9, 40, 9, -24, y0 + 126, -42, k.std('#101113', { roughness: 0.35 }));
-    k.tube([[-24, y0 + 128, -42], [-30, y0 + 108, -38], [-22, y0 + 98, -37], [-10, y0 + 104, -39], [-2, y0 + 118, -40]], 1.6, alu);
-    // tablette et annuaire
-    k.box(84, 4, 26, 4, y0 + 96, -40, alu);
-    k.box(36, 7, 22, 26, y0 + 100, -42, k.std('#d8c23a'));
+    k.tube([[-24, y0 + 128, -42], [-30, y0 + 108, -38], [-22, y0 + 98, -37], [-10, y0 + 104, -39], [-2, y0 + 118, -40]], 1.6, acier);
+    k.box(84, 4, 26, 4, y0 + 96, -40, acier);
+    k.box(36, 7, 22, 26, y0 + 100, -42, k.std('#5a1f1b'));
+    // néon : allumé la plupart du temps, grésille par moments, s'éteint parfois une demi-seconde
+    var etat = 1, prochain = 0, rafale = 0;
+    k.g.userData.tick = function (now) {
+      if (now < prochain) return false;
+      var avant = etat;
+      if (rafale > 0) { rafale--; etat = etat ? 0 : 1; prochain = now + 40 + Math.random() * 90; }
+      else if (!etat) { etat = 1; prochain = now + 1200 + Math.random() * 3500; }
+      else if (Math.random() < 0.35) { etat = 0; prochain = now + 350 + Math.random() * 400; }
+      else { rafale = 3 + ((Math.random() * 4) | 0); prochain = now; }
+      neon.emissiveIntensity = etat ? 3 : 0.1;
+      plaf.emissiveIntensity = etat ? 1.2 : 0.6;
+      return etat !== avant;
+    };
   },
 
   /* ---------- CINÉMA : marquise à ampoules, vitrines d'affiches en relief, portes vitrées sur le hall ---------- */

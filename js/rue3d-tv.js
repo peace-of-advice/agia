@@ -708,7 +708,7 @@ function init() {
   var blankC = document.createElement('canvas'); blankC.width = blankC.height = 4;
   var blankX = blankC.getContext('2d'); blankX.fillStyle = '#d8d4ca'; blankX.fillRect(0, 0, 4, 4);
   var blank = new THREE.CanvasTexture(blankC); blank.colorSpace = THREE.SRGBColorSpace;
-  var lieuGroups = [];
+  var lieuGroups = [], reduitAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   posters.forEach(function (P2) {
     if (P2.lieu) {
       var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, lampI: LAMP_I, onUpdate: function () { uploadLieux(); invalidate(true); } });
@@ -860,6 +860,8 @@ function init() {
       applyCam(cur);
       last = now;
     } else { last = 0; }
+    // éléments animés des lieux (néon de la cabine) : on ne redessine la scène que quand leur état change
+    if (!reduitAnim) for (var li = 0; li < lieuGroups.length; li++) { var tk = lieuGroups[li].userData.tick; if (tk && tk(now)) dirty = true; }
     if (moving || dirty) { renderer.setRenderTarget(crt.rt); renderer.render(scene, camera); renderer.setRenderTarget(null); dirty = false; }
     crt.draw(now);
     if (visible && (to || crt.live())) raf = requestAnimationFrame(frame);
