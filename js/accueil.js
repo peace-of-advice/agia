@@ -172,7 +172,16 @@
       var len = 260 + r() * 600;
       while (d < len) { var st = 18 + r() * 40; d += st; a += (r() - 0.5) * 0.22; x += Math.cos(a) * st; y += Math.sin(a) * st * 0.95; pts.push([x, y]); }
       rays.push(pts);
-      out += '<polyline points="' + cx + ',' + cy + ' ' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" class="f"/>';
+      var line = cx + ',' + cy + ' ' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      // tranche sombre légèrement décalée, puis arête claire
+      out += '<polyline points="' + line + '" class="o" transform="translate(0.6,0.8)"/><polyline points="' + line + '" class="f"/>';
+      // petites fissures secondaires qui partent du rayon
+      for (var b = 2; b < pts.length - 1; b += 2 + Math.floor(r() * 3)) {
+        if (r() < 0.45) continue;
+        var ba = a + (r() < 0.5 ? 1 : -1) * (0.5 + r() * 0.7), bx = pts[b][0], by = pts[b][1], bp = [bx.toFixed(1) + ',' + by.toFixed(1)];
+        for (var s2 = 0, bl = 20 + r() * 60; s2 < bl; s2 += 10) { ba += (r() - 0.5) * 0.4; bx += Math.cos(ba) * 10; by += Math.sin(ba) * 10; bp.push(bx.toFixed(1) + ',' + by.toFixed(1)); }
+        out += '<polyline points="' + bp.join(' ') + '" class="f f--b"/>';
+      }
     }
     // cercles concentriques brisés entre rayons voisins
     [22, 48, 85, 140].forEach(function (rad, ri) {
@@ -187,12 +196,20 @@
     // trou au point d'impact + éclats plus clairs
     var hole = [];
     for (i = 0; i < 11; i++) { var aa = i / 11 * Math.PI * 2, rr = 14 + r() * 22; hole.push((cx + Math.cos(aa) * rr).toFixed(1) + ',' + (cy + Math.sin(aa) * rr).toFixed(1)); }
-    out = '<polygon points="' + hole.join(' ') + '" class="trou"/>' + out;
+    // verre pilé autour de l'impact (blanchi), puis le trou
+    out = '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="62" class="givre"/>' + out + '<polygon points="' + hole.join(' ') + '" class="trou"/>';
+    // micro-fêlures serrées autour du trou
+    for (i = 0; i < 26; i++) {
+      var ma = r() * Math.PI * 2, m0 = 16 + r() * 14, m1 = m0 + 8 + r() * 26;
+      out += '<line x1="' + (cx + Math.cos(ma) * m0).toFixed(1) + '" y1="' + (cy + Math.sin(ma) * m0).toFixed(1) + '" x2="' + (cx + Math.cos(ma + 0.1) * m1).toFixed(1) + '" y2="' + (cy + Math.sin(ma + 0.1) * m1).toFixed(1) + '" class="f f--b"/>';
+    }
     for (i = 0; i < 6; i++) {
       var j2 = Math.floor(r() * n), P = rays[j2], Q = rays[(j2 + 1) % n], k2 = 1 + Math.floor(r() * 3);
       if (!P[k2 + 1] || !Q[k2 + 1]) continue;
       out = '<polygon class="eclat" points="' + [P[k2], P[k2 + 1], Q[k2 + 1], Q[k2]].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' + out;
     }
-    svg.innerHTML = out;
+    var defs = '<defs><radialGradient id="givreG"><stop offset="0" stop-color="#e8eef4" stop-opacity="0.32"/><stop offset="0.45" stop-color="#e8eef4" stop-opacity="0.1"/><stop offset="1" stop-color="#e8eef4" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="eclatG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f2" stop-opacity="0.16"/><stop offset="0.6" stop-color="#dfe8f2" stop-opacity="0.03"/><stop offset="1" stop-color="#dfe8f2" stop-opacity="0.1"/></linearGradient></defs>';
+    svg.innerHTML = defs + out;
   })();
 })();
