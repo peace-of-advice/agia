@@ -19,10 +19,10 @@
 /* arrivée : on part de la rue, un peu en retrait, et on s'avance jusqu'à la vitrine */
 .facade { width: 100%; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 46%; }
 @media (prefers-reduced-motion: no-preference) {
-  .facade { animation: approche 2.6s cubic-bezier(0.22, 0.61, 0.25, 1) both; }
+  .facade { animation: approche 2.6s cubic-bezier(0.22, 0.61, 0.25, 1) both; will-change: transform; }
   .devanture::before { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 30%, #000 85%); animation: approcheNoir 2.6s ease-out both; }
 }
-@keyframes approche { from { transform: scale(0.62) translateY(4%); filter: brightness(0.55) blur(1.2px); } 70% { filter: none; } to { transform: none; filter: none; } }
+@keyframes approche { from { transform: scale(0.62) translateY(4%); } to { transform: none; } }
 @keyframes approcheNoir { from { opacity: 1; } to { opacity: 0; } }
 
 /* la vitrine */
@@ -70,7 +70,7 @@
 .vitrine__verre .trou { fill: rgba(0, 0, 0, 0.6); stroke: rgba(240, 244, 248, 0.75); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .vitrine__verre .givre { fill: url(#givreG); }
 .vitrine::after { /* reflets sur le verre : la rue derrière le visiteur (réverbères flous), grand reflet en biais */
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: screen;
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; /* pas de mix-blend-mode : trop coûteux par-dessus l'écran animé */
   background:
     radial-gradient(circle at 82% 14%, rgba(255, 176, 96, 0.22), rgba(255, 176, 96, 0.06) 3.5%, transparent 7%),
     radial-gradient(circle at 91% 22%, rgba(255, 190, 120, 0.12), transparent 4%),
@@ -79,7 +79,7 @@
     linear-gradient(112deg, rgba(255,255,255,0.055) 0 14%, rgba(255,255,255,0.01) 22%, transparent 34%, rgba(255,255,255,0.03) 44% 47%, transparent 52%, transparent 78%, rgba(255,255,255,0.025) 86%, transparent 92%);
 }
 .vitrine::before { /* poussière et traces de doigts sur le verre, plus sale en bas */
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0.5; mix-blend-mode: screen;
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: 0.35;
   background:
     radial-gradient(ellipse 7% 10% at 62% 72%, rgba(255,255,255,0.05), transparent 70%),
     radial-gradient(ellipse 5% 8% at 66% 66%, rgba(255,255,255,0.04), transparent 70%),
@@ -144,7 +144,7 @@
     radial-gradient(ellipse 120% 110% at 50% 50%, transparent 62%, rgba(0,0,0,0.45) 86%, rgba(0,0,0,0.8));
   box-shadow: inset 0 0 60px rgba(0,0,0,0.8), inset 0 0 10px rgba(0,0,0,0.95), inset 0 -1px 0 rgba(255,255,255,0.12); }
 .tv__reflet::after { /* poussière sur l'écran, visible seulement dans le reflet */
-  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0.18; mix-blend-mode: screen;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0.1;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px;
   -webkit-mask-image: radial-gradient(ellipse 45% 35% at 26% 20%, #000, transparent 75%); mask-image: radial-gradient(ellipse 45% 35% at 26% 20%, #000, transparent 75%); }
 

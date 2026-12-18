@@ -58,8 +58,8 @@ function init() {
   var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var low = coarse || (navigator.hardwareConcurrency || 4) <= 4 || window.innerWidth < 760;
   var Q = low
-    ? { prMax: Math.min(dpr, 1), prMin: 0.6, shadows: false, aniso: 2, tex: 0.5, aa: false, props: 0.6 }
-    : { prMax: Math.min(dpr, 1.5), prMin: 0.75, shadows: false, aniso: 4, tex: 0.5, aa: false, props: 1 };
+    ? { prMax: 1, prMin: 0.5, shadows: false, aniso: 2, tex: 0.5, aa: false, props: 0.6 }
+    : { prMax: 1, prMin: 0.55, shadows: false, aniso: 4, tex: 0.5, aa: false, props: 1 };
   var saved = parseFloat(sessionStorage.getItem('rue3d-pr'));
   var pr = saved > 0 ? Math.min(saved, Q.prMax) : Q.prMax;
 
@@ -708,9 +708,11 @@ function init() {
   var blankC = document.createElement('canvas'); blankC.width = blankC.height = 4;
   var blankX = blankC.getContext('2d'); blankX.fillStyle = '#d8d4ca'; blankX.fillRect(0, 0, 4, 4);
   var blank = new THREE.CanvasTexture(blankC); blank.colorSpace = THREE.SRGBColorSpace;
+  var lieuGroups = [];
   posters.forEach(function (P2) {
     if (P2.lieu) {
-      var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, lampI: LAMP_I, onUpdate: function () { invalidate(true); } });
+      var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, lampI: LAMP_I, onUpdate: function () { uploadLieux(); invalidate(true); } });
+      lieuGroups.push(grp);
       var nL = new THREE.Vector3(P2.n.x, 0, P2.n.y), xL = new THREE.Vector3().crossVectors(UP, nL);
       basis.makeBasis(xL, UP, nL);
       grp.quaternion.setFromRotationMatrix(basis);
@@ -763,7 +765,22 @@ function init() {
   }
   // les autres œuvres se chargent une à une quand la caméra est à l'arrêt
   var idleQ = posters.map(function (P3) { return P3.mesh; }).filter(Boolean);
+  // textures des lieux (canvas) envoyées à la carte graphique pendant les temps morts, pas au moment où un lieu
+  // entre dans le champ (sinon saccade pendant le trajet) ; refait quand les polices ou les images arrivent
+  var lieuTex = [], texTimer = 0;
+  lieuGroups.forEach(function (gr) { gr.traverse(function (o) {
+    var ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    ms.forEach(function (m) { ['map', 'emissiveMap'].forEach(function (k) { if (m[k] && lieuTex.indexOf(m[k]) < 0) lieuTex.push(m[k]); }); });
+  }); });
+  function uploadLieux() {
+    clearTimeout(texTimer);
+    texTimer = setTimeout(function step() {
+      if (to || entering) { texTimer = setTimeout(step, 300); return; }
+      lieuTex.forEach(function (t) { renderer.initTexture(t); });
+    }, 200);
+  }
   function idleLoad() {
+    uploadLieux();
     if (!idleQ.length) return;
     if (to) { setTimeout(idleLoad, 400); return; }
     var go = function () { loadOne(idleQ.shift(), function () { setTimeout(idleLoad, 120); }); };
@@ -830,10 +847,12 @@ function init() {
       if (te > 0.82 && !entering.zapped) { entering.zapped = true; crt.zap(); }
       renderer.setRenderTarget(crt.rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
       crt.draw(now);
+      if (entering.last) track(now - entering.last); entering.last = now;
       if (te >= 1) { var done = entering.done; entering.finished = true; if (done) done(); return; }
       raf = requestAnimationFrame(frame); return;
     }
     var moving = !!to;
+    if (moving && last) track(now - last);                                   // qualité adaptative : mesurée pendant les déplacements
     if (moving) {
       var t = Math.min(1, (now - t0) / dur);
       cur = camAt(from, to, easeInOut(t));
