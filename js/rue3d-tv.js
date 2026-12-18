@@ -1801,13 +1801,13 @@ function makeCRT(renderer, invalidate) {
       lastDraw = now;
       uni.time.value = now / 1000;
       if (!reduce) {
-        // parasites : en moyenne toutes les ~6,7 s (1,2 fois plus souvent qu'avant), chacun différent :
+        // parasites : en moyenne toutes les 4,5 s, chacun différent :
         // durée, force, nombre de bandes, sauts pendant le parasite, parfois un peu de neige, parfois une réplique juste après
         if (now > nextGlitch) {
           gEnd = now + 80 + Math.random() * 300; gAmp = 0.3 + Math.random() * 0.65; gJump = now;
           uni.bands.value = [6, 11, 18, 27, 40][(Math.random() * 5) | 0];
           gStatic = Math.random() < 0.3 ? 0.15 + Math.random() * 0.25 : 0;
-          nextGlitch = Math.random() < 0.2 ? gEnd + 120 + Math.random() * 500 : now + 3700 + Math.random() * 6000;
+          nextGlitch = Math.random() < 0.2 ? gEnd + 120 + Math.random() * 500 : now + 2500 + Math.random() * 4000;
         }
         if (now < gEnd && now >= gJump) { uni.gSeed.value = Math.random() * 100; gJump = now + 35 + Math.random() * 110; }
         uni.glitch.value = now < gEnd ? gAmp * (0.7 + Math.random() * 0.3) : (now < zEnd ? 0.8 : 0);
