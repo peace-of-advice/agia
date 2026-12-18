@@ -27,7 +27,7 @@
 
 /* la vitrine */
 .vitrine {
-  position: relative; width: min(1180px, 100%, (100svh - 150px) * 1.62); aspect-ratio: 1000 / 620; min-height: 380px;
+  position: relative; width: min(1240px, 100%, (100svh - 80px) * 1.62); aspect-ratio: 1000 / 620; min-height: 380px;
   /* menuiserie de devanture : acier peint, écaillé, avec un appui épais en bas */
   border: clamp(10px, 1.4vw, 18px) solid transparent; border-bottom-width: clamp(18px, 2.6vw, 34px);
   background:
@@ -96,8 +96,8 @@
 .trottoir { width: min(1240px, 104%); height: clamp(30px, 6vh, 60px); background: linear-gradient(#202124, #0d0d0f); box-shadow: inset 0 8px 18px rgba(0,0,0,0.7); }
 
 /* ---------- la télévision ---------- */
-.tv { position: relative; z-index: 2; width: min(76%, 860px); margin-top: -2%; }
-.tv__antenne { position: absolute; left: 38%; top: -15%; width: 24%; height: 16%; pointer-events: none; }
+.tv { position: relative; z-index: 2; width: min(84%, 1000px); margin-top: 3%; }
+.tv__antenne { position: absolute; left: 38%; top: -9%; width: 24%; height: 10%; pointer-events: none; }
 .tv__antenne i { position: absolute; bottom: 0; left: 50%; width: 3px; height: 100%; background: linear-gradient(#777, #333); transform-origin: bottom center; }
 .tv__antenne i:first-child { transform: rotate(-32deg); }
 .tv__antenne i:last-child { transform: rotate(24deg); height: 85%; }
@@ -150,9 +150,9 @@
 
 .tv__panneau { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6% 0; }
 /* logo Agia gravé dans le bois : creux plus sombre, arête claire en bas, ombre en haut */
-.tv__marque { width: 62%; filter: drop-shadow(0 1px 0 rgba(255, 222, 180, 0.22)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55)); }
+.tv__marque { width: 82%; filter: drop-shadow(0 1.5px 0 rgba(255, 214, 160, 0.45)) drop-shadow(0 -1.5px 0 rgba(0, 0, 0, 0.75)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.6)); }
 .tv__marque i { display: block; aspect-ratio: 2842 / 2785;
-  background: linear-gradient(180deg, #160e08, #24170e 60%, #2e1e13);
+  background: linear-gradient(180deg, #0c0704, #1a100a 55%, #2a1a10);
   -webkit-mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; }
 /* grille de haut-parleur en tissu tramé, derrière un cadre */
 .tv__hp { width: 100%; flex: 1; min-height: 60px; border-radius: 6px;
