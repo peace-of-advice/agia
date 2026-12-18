@@ -949,6 +949,14 @@ function init() {
       var ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       ms.forEach(function (m) { ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'alphaMap'].forEach(function (k) { if (m[k] && m[k].image) renderer.initTexture(m[k]); }); });
     });
+    // une image de toute la rue, sans élagage, dans une cible minuscule : toutes les géométries partent sur la carte
+    // graphique maintenant, et pas au moment où un lieu entre dans le champ (sinon à-coup en arrivant devant)
+    var culled = [];
+    scene.traverse(function (o) { if (o.isMesh && o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+    var tiny = new THREE.WebGLRenderTarget(8, 8);
+    renderer.setRenderTarget(tiny); renderer.render(scene, camera); renderer.setRenderTarget(null);
+    culled.forEach(function (o) { o.frustumCulled = true; });
+    tiny.dispose();
     invalidate(true);
   };
   if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(warm, warm); else { renderer.compile(scene, camera); warm(); }

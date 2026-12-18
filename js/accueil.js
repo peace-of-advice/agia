@@ -107,7 +107,15 @@
    * retour depuis un lieu : pas de zoom depuis la rue, la caméra ressort du bâtiment.
    * sinon le zoom d'arrivée ne démarre qu'une fois la première image 3D prête (rien de lourd pendant l'animation) */
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, sortie = null;
-  try { sortie = sessionStorage.getItem('agia-sortie'); sessionStorage.removeItem('agia-sortie'); } catch (er) {}
+  // on revient d'un lieu si la page précédente est l'un d'eux (lien « Retour à la rue » ou bouton précédent) ;
+  // un rechargement ou une arrivée directe rejouent toujours le zoom
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var ref = document.referrer ? new URL(document.referrer) : null;
+    if (ref && ref.origin === location.origin && !(nav && nav.type === 'reload')) {
+      O.forEach(function (o) { if (ref.pathname.split('/').pop() === o.href) sortie = o.id; });
+    }
+  } catch (er) {}
   if (sortie) document.documentElement.classList.add('retour');
   var estPret = false;
   // le zoom part quand la rue est dessinée ET que les polices sont chargées (elles redessinent les enseignes),
@@ -185,7 +193,6 @@
     if (enCours) return;
     enCours = true;
     document.body.classList.add('is-entering');
-    try { sessionStorage.setItem('agia-sortie', O[cur].id); } catch (er) {}
     var pf = document.createElement('link'); pf.rel = 'prefetch'; pf.href = href; document.head.appendChild(pf);   // la page du lieu se charge pendant le trajet
     engine.enter(cur, function () { location.href = href; });
   }
