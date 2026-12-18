@@ -778,7 +778,7 @@ function init() {
   var TEXEL = 5200 / 1024;
   function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function applyCam(c) {
-    camera.position.set(c.x, CAM_Y, c.z);
+    camera.position.set(c.x, c.y || CAM_Y, c.z);
     sky.position.set(c.x, CAM_Y, c.z);
     camera.rotation.set(c.pitch, c.yaw, 0);
     // ombres : la zone calculée suit le regard
@@ -811,8 +811,28 @@ function init() {
   var visible = true, raf = 0, dirty = true, last = 0, samples = [], target = 0;
   var crt = makeCRT(renderer, invalidate);
   function invalidate(force) { if (force) dirty = true; if (!raf && visible) raf = requestAnimationFrame(frame); }
+  // entrer dans un lieu : la caméra quitte son point de vue, se place face à la porte et la franchit
+  // (courbe de Bézier : caméra → devant la porte → dans la salle ; le regard suit la courbe)
+  var entering = null;
+  function enterCam(t) {
+    var E = entering, u = 1 - t, e = easeInOut(t);
+    var x = u * u * E.a.x + 2 * u * t * E.b.x + t * t * E.c.x, z = u * u * E.a.z + 2 * u * t * E.b.z + t * t * E.c.z;
+    var dx = 2 * u * (E.b.x - E.a.x) + 2 * t * (E.c.x - E.b.x), dz = 2 * u * (E.b.z - E.a.z) + 2 * t * (E.c.z - E.b.z);
+    var look = Math.atan2(-dx, -dz), w = Math.min(1, t / 0.45);
+    return { x: x, z: z, y: CAM_Y + (E.y - CAM_Y) * e, yaw: lerpAngle(E.yaw, look, w * w * (3 - 2 * w)), pitch: E.pitch * (1 - e) };
+  }
   function frame(now) {
     raf = 0;
+    if (entering) {
+      var te = Math.min(1, (now - entering.t0) / entering.dur);
+      var ce = enterCam(easeInOut(te));
+      applyCam(ce);
+      if (te > 0.82 && !entering.zapped) { entering.zapped = true; crt.zap(); }
+      renderer.setRenderTarget(crt.rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
+      crt.draw(now);
+      if (te >= 1) { var done = entering.done; entering.finished = true; if (done) done(); return; }
+      raf = requestAnimationFrame(frame); return;
+    }
     var moving = !!to;
     if (moving) {
       var t = Math.min(1, (now - t0) / dur);
@@ -862,7 +882,22 @@ function init() {
   A.attach({
     zap: function () { crt.zap(); invalidate(); },
     info: function () { return 'WebGL · définition ×' + pr.toFixed(2) + (renderer.shadowMap.enabled ? ' · ombres' : ' · sans ombres'); },
+    // entrer dans le lieu k (galerie, arcade…) puis appeler done (qui ouvre la page)
+    enter: function (k, done) {
+      var P = posters[k], L = P.lieu || {}, dr = L.door || [0, 250];
+      var xl = { x: P.n.y, z: -P.n.x }, n = { x: P.n.x, z: P.n.y };
+      var px = P.p.x + xl.x * dr[0], pz = P.p.y + xl.z * dr[0];
+      var start = to ? camAt(from, to, 1) : cur;
+      to = null;
+      entering = {
+        a: { x: start.x, z: start.z }, b: { x: px + n.x * 420, z: pz + n.z * 420 }, c: { x: px - n.x * dr[1], z: pz - n.z * dr[1] },
+        yaw: start.yaw, pitch: start.pitch, y: P.lieu && P.lieu.out ? GROUND + 160 : CAM_Y,
+        t0: performance.now(), dur: 1700, done: done
+      };
+      invalidate(true);
+    },
     goTo: function (k, instant) {
+      entering = null;
       loadNear(k);
       if (instant) { to = null; cur = camAt(views[k], views[k], 0); applyCam(cur); invalidate(true); return; }
       from = cur; to = views[k]; target = k; crt.zap();

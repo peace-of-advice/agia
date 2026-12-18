@@ -17,13 +17,13 @@ var RED = '#c8201c', PAPIER = '#e8e4da', NOIR = '#0b0b0c';
 
 // Cadrage par lieu : w = largeur (dégagement des tags, lignes de vue), D = recul de la caméra, y = hauteur visée,
 // out = distance du mur (la cabine est sur le trottoir), lamp = lumière devant le lieu,
-// hole = ouverture découpée dans la façade [x début, x fin, hauteur]
+// hole = ouverture découpée dans la façade [x début, x fin, hauteur], door = [x de la porte, profondeur où la caméra s'arrête en entrant]
 export var LIEUX = {
-  galerie: { w: 980, D: 1500, y: 250, lamp: '#ffe6c4', li: 0.7, hole: [-420, 420, 400] },
-  arcade: { w: 980, D: 1500, y: 250, lamp: '#ff5a48', li: 0.6, hole: [-420, 420, 380] },
-  cabine: { w: 130, D: 700, y: 150, out: 175, turn: 32, lamp: '#dfe8f0', li: 0.25 },
-  cinema: { w: 1040, D: 1650, y: 290, lamp: '#ffc77a', li: 0.85, hole: [-200, 200, 330] },
-  club: { w: 820, D: 1450, y: 230, lamp: '#ff2a1c', li: 0.45, hole: [-95, 95, 280] }
+  galerie: { w: 980, D: 1500, y: 250, lamp: '#ffe6c4', li: 0.7, hole: [-420, 420, 400], door: [309, 200] },
+  arcade: { w: 980, D: 1500, y: 250, lamp: '#ff5a48', li: 0.6, hole: [-420, 420, 380], door: [309, 340] },
+  cabine: { w: 130, D: 700, y: 150, out: 175, turn: 32, lamp: '#dfe8f0', li: 0.25, door: [0, -10] },
+  cinema: { w: 1040, D: 1650, y: 290, lamp: '#ffc77a', li: 0.85, hole: [-200, 200, 330], door: [0, 360] },
+  club: { w: 820, D: 1450, y: 230, lamp: '#ff2a1c', li: 0.45, hole: [-95, 95, 280], door: [0, 300] }
 };
 
 if (typeof document !== 'undefined' && document.fonts && document.fonts.load) {

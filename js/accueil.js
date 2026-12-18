@@ -122,6 +122,7 @@
     items.forEach(function (a, i) { if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
   function goTo(k) {
+    if (enCours) return;                          // pendant l'entrée dans un lieu, on ne zappe plus
     k = (k + O.length) % O.length;
     if (k === cur && engine) return;
     cur = k;
@@ -154,12 +155,32 @@
 
   $('chPrev').addEventListener('click', function () { goTo(cur - 1); });
   $('chNext').addEventListener('click', function () { goTo(cur + 1); });
-  $('street').addEventListener('click', function () { location.href = O[cur].href; });
+  // entrer : la caméra franchit la porte du lieu, puis la page s'ouvre (directement si les animations sont réduites)
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, enCours = false;
+  function entrer() {
+    var href = O[cur].href;
+    if (!engine || !engine.enter || reduit) { location.href = href; return; }
+    if (enCours) return;
+    enCours = true;
+    document.body.classList.add('is-entering');
+    engine.enter(cur, function () { location.href = href; });
+  }
+  // retour arrière (page restaurée depuis le cache) : on ressort dans la rue
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    enCours = false; document.body.classList.remove('is-entering');
+    if (engine) engine.goTo(cur, true);
+  });
+  $('chGo').addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   // ouvrir dans un nouvel onglet : sans animation
+    e.preventDefault(); entrer();
+  });
+  $('street').addEventListener('click', entrer);
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'ArrowRight') { goTo(cur + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { goTo(cur - 1); e.preventDefault(); }
-    else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('a, button'))) location.href = O[cur].href;
+    else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('a, button'))) entrer();
   });
 
   /* ---------- Verre brisé : impact, rayons, cercles irréguliers, éclats (dessin différent à chaque visite) ---------- */
