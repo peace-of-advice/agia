@@ -105,7 +105,7 @@
 
   /* ---------- Arrivée ----------
    * retour depuis un lieu : pas de zoom depuis la rue, la caméra ressort du bâtiment.
-   * sinon le zoom d'arrivée ne démarre qu'une fois la première image 3D prête (rien de lourd pendant l'animation) */
+   * sinon le zoom d'arrivée part tout de suite, télé éteinte, et la télé s'allume quand la rue est prête */
   var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, sortie = null;
   // on revient d'un lieu si la page précédente est l'un d'eux (lien « Retour à la rue » ou bouton précédent) ;
   // un rechargement ou une arrivée directe rejouent toujours le zoom
@@ -118,8 +118,8 @@
   } catch (er) {}
   if (sortie) document.documentElement.classList.add('retour');
   var estPret = false;
-  // le zoom part quand la rue est dessinée ET que les polices sont chargées (elles redessinent les enseignes),
-  // puis deux images de marge : le gros du travail est fini, l'animation a le processeur pour elle
+  // la télé s'allume (classe « pret ») quand la rue est dessinée ET que les polices sont chargées
+  // (elles redessinent les enseignes), plus deux images de marge ; le zoom, lui, part dès l'ouverture
   function pret() {
     if (estPret) return; estPret = true;
     var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('pret'); }); }); };

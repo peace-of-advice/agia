@@ -22,8 +22,30 @@
   .facade { animation: approche 2.6s cubic-bezier(0.22, 0.61, 0.25, 1) both; will-change: transform; }
   .devanture::before { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 30%, #000 85%); animation: approcheNoir 2.6s ease-out both; }
 }
-html:not(.pret) .facade, html:not(.pret) .devanture::before { animation-play-state: paused; }
 html.retour .facade, html.retour .devanture::before { animation: none; }
+
+/* télé éteinte pendant que la rue se construit (le zoom, lui, part tout de suite : il tourne hors du fil principal),
+   puis elle s'allume comme un vieux tube : un trait lumineux qui s'étire, s'ouvre en hauteur, et l'image apparaît */
+.tv__eteint { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 38% 32%, #262b29, #101211 55%, #070808); }
+.tv__eteint::before { content: ""; position: absolute; inset: 6% 8% auto auto; width: 34%; height: 22%; border-radius: 50%;
+  background: radial-gradient(rgba(255,255,255,0.07), transparent 70%); }   /* reflet sur le verre éteint */
+.tv__eteint::after { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; margin-top: -1px; opacity: 0;
+  background: #f1f7f4; box-shadow: 0 0 14px 4px rgba(215, 240, 232, 0.75); transform: scaleX(0); }
+html:not(.pret) .tv__osd { opacity: 0; }
+.tv__osd { transition: opacity 0.3s 0.45s; }
+html.pret .tv__eteint { animation: ecranOn 0.75s ease-out forwards; }
+html.pret .tv__eteint::after { animation: ligneOn 0.75s cubic-bezier(0.3, 0.7, 0.2, 1) forwards; }
+html.retour .tv__eteint, .no-3d .tv__eteint { display: none; }
+@keyframes ligneOn {
+  0% { opacity: 0; transform: scaleX(0); }
+  8% { opacity: 1; transform: scaleX(0.04); }
+  32% { opacity: 1; transform: scaleX(1) scaleY(1); }
+  55% { opacity: 0.95; transform: scaleX(1) scaleY(90); }
+  100% { opacity: 0; transform: scaleX(1.05) scaleY(260); }
+}
+@keyframes ecranOn { 0%, 42% { background-color: transparent; opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.pret .tv__eteint { animation: none; display: none; } }
 @keyframes approche { from { transform: scale(0.62) translateY(4%); } to { transform: none; } }
 @keyframes approcheNoir { from { opacity: 1; } to { opacity: 0; } }
 
