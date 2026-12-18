@@ -103,6 +103,16 @@
     return c.toDataURL('image/jpeg', 0.85);
   }
 
+  /* ---------- Arrivée ----------
+   * retour depuis un lieu : pas de zoom depuis la rue, la caméra ressort du bâtiment.
+   * sinon le zoom d'arrivée ne démarre qu'une fois la première image 3D prête (rien de lourd pendant l'animation) */
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, sortie = null;
+  try { sortie = sessionStorage.getItem('agia-sortie'); sessionStorage.removeItem('agia-sortie'); } catch (er) {}
+  if (sortie) document.documentElement.classList.add('retour');
+  var estPret = false;
+  function pret() { if (estPret) return; estPret = true; requestAnimationFrame(function () { document.documentElement.classList.add('pret'); }); }
+  setTimeout(pret, 2500);                         // sans WebGL, ou machine très lente : on n'attend pas plus
+
   /* ---------- Zapping ---------- */
   var cur = 0;
   var h = (location.hash || '').slice(1);
@@ -135,8 +145,13 @@
   window.AgiaArchives = {
     works: works,
     current: function () { return cur; },
-    attach: function (e) { engine = e; document.body.classList.add('has-3d'); e.goTo(cur, true); $('osdEntrer') && $('osdEntrer').classList.add('is-on'); },
+    attach: function (e) {
+      engine = e; document.body.classList.add('has-3d'); e.goTo(cur, true);
+      if (sortie === O[cur].id && e.enter && !reduit) e.enter(cur, null, { sortie: true, delai: 250 });   // on ressort du lieu
+      $('osdEntrer') && $('osdEntrer').classList.add('is-on');
+    },
     detach: function () { engine = null; document.body.classList.remove('has-3d'); },
+    ready: pret,
     arrived: function (k) { if (k === cur) $('osdEntrer') && $('osdEntrer').classList.add('is-on'); }
   };
 
@@ -156,20 +171,22 @@
   $('chPrev').addEventListener('click', function () { goTo(cur - 1); });
   $('chNext').addEventListener('click', function () { goTo(cur + 1); });
   // entrer : la caméra franchit la porte du lieu, puis la page s'ouvre (directement si les animations sont réduites)
-  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, enCours = false;
+  var enCours = false;
   function entrer() {
     var href = O[cur].href;
     if (!engine || !engine.enter || reduit) { location.href = href; return; }
     if (enCours) return;
     enCours = true;
     document.body.classList.add('is-entering');
+    try { sessionStorage.setItem('agia-sortie', O[cur].id); } catch (er) {}
+    var pf = document.createElement('link'); pf.rel = 'prefetch'; pf.href = href; document.head.appendChild(pf);   // la page du lieu se charge pendant le trajet
     engine.enter(cur, function () { location.href = href; });
   }
   // retour arrière (page restaurée depuis le cache) : on ressort dans la rue
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     enCours = false; document.body.classList.remove('is-entering');
-    if (engine) engine.goTo(cur, true);
+    if (engine && engine.enter && !reduit) engine.enter(cur, null, { sortie: true }); else if (engine) engine.goTo(cur, true);
   });
   $('chGo').addEventListener('click', function (e) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   // ouvrir dans un nouvel onglet : sans animation

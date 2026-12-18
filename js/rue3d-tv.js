@@ -708,7 +708,7 @@ function init() {
   var blankC = document.createElement('canvas'); blankC.width = blankC.height = 4;
   var blankX = blankC.getContext('2d'); blankX.fillStyle = '#d8d4ca'; blankX.fillRect(0, 0, 4, 4);
   var blank = new THREE.CanvasTexture(blankC); blank.colorSpace = THREE.SRGBColorSpace;
-  var lieuGroups = [], reduitAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var premiere = false, lieuGroups = [], reduitAnim = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   posters.forEach(function (P2) {
     if (P2.lieu) {
       var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, lampI: LAMP_I, onUpdate: function () { uploadLieux(); invalidate(true); } });
@@ -841,12 +841,14 @@ function init() {
   function frame(now) {
     raf = 0;
     if (entering) {
-      var te = Math.min(1, (now - entering.t0) / entering.dur);
-      var ce = enterCam(easeInOut(te));
+      var te = Math.max(0, Math.min(1, (now - entering.t0) / entering.dur));
+      var ce = enterCam(easeInOut(entering.sortie ? 1 - te : te));
       applyCam(ce);
-      if (te > 0.82 && !entering.zapped) { entering.zapped = true; crt.zap(); }
+      if (!entering.sortie && te > 0.82 && !entering.zapped) { entering.zapped = true; crt.zap(); }
+      if (entering.sortie && te >= 1) { var fin = entering.done; entering = null; applyCam(cur); dirty = true; if (fin) fin(); raf = requestAnimationFrame(frame); return; }
       renderer.setRenderTarget(crt.rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
       crt.draw(now);
+      if (!premiere) { premiere = true; if (A.ready) A.ready(); }
       if (entering.last) track(now - entering.last); entering.last = now;
       if (te >= 1) { var done = entering.done; entering.finished = true; if (done) done(); return; }
       raf = requestAnimationFrame(frame); return;
@@ -863,6 +865,7 @@ function init() {
     // éléments animés des lieux (néon de la cabine) : on ne redessine la scène que quand leur état change
     if (!reduitAnim) for (var li = 0; li < lieuGroups.length; li++) { var tk = lieuGroups[li].userData.tick; if (tk && tk(now)) dirty = true; }
     if (moving || dirty) { renderer.setRenderTarget(crt.rt); renderer.render(scene, camera); renderer.setRenderTarget(null); dirty = false; }
+    if (!premiere) { premiere = true; if (A.ready) A.ready(); }
     crt.draw(now);
     if (visible && (to || crt.live())) raf = requestAnimationFrame(frame);
   }
@@ -904,16 +907,19 @@ function init() {
     zap: function () { crt.zap(); invalidate(); },
     info: function () { return 'WebGL · définition ×' + pr.toFixed(2) + (renderer.shadowMap.enabled ? ' · ombres' : ' · sans ombres'); },
     // entrer dans le lieu k (galerie, arcade…) puis appeler done (qui ouvre la page)
-    enter: function (k, done) {
+    // opt.sortie : le trajet inverse (on ressort du lieu vers la rue), après opt.delai ms passés à l'intérieur
+    enter: function (k, done, opt) {
+      opt = opt || {};
       var P = posters[k], L = P.lieu || {}, dr = L.door || [0, 250];
       var xl = { x: P.n.y, z: -P.n.x }, n = { x: P.n.x, z: P.n.y };
       var px = P.p.x + xl.x * dr[0], pz = P.p.y + xl.z * dr[0];
+      if (opt.sortie) { to = null; cur = camAt(views[k], views[k], 0); }
       var start = to ? camAt(from, to, 1) : cur;
       to = null;
       entering = {
         a: { x: start.x, z: start.z }, b: { x: px + n.x * 420, z: pz + n.z * 420 }, c: { x: px - n.x * dr[1], z: pz - n.z * dr[1] },
         yaw: start.yaw, pitch: start.pitch, y: P.lieu && P.lieu.out ? GROUND + 160 : CAM_Y,
-        t0: performance.now(), dur: 1700, done: done
+        t0: performance.now() + (opt.delai || 0), dur: opt.sortie ? 1500 : 1700, done: done, sortie: !!opt.sortie
       };
       invalidate(true);
     },
@@ -929,7 +935,7 @@ function init() {
   });
   renderer.compile(scene, camera);
   invalidate(true);
-  setTimeout(idleLoad, 1500);
+  setTimeout(idleLoad, 3200);                // après le zoom d'arrivée : rien de lourd pendant l'animation
   if (/[?&]debug\b/.test(location.search)) window.__rue3d = { lists: Object.keys(lists).map(function (k) { return k + ':' + lists[k].length; }).join(' '), THREE: THREE, scene: scene, camera: camera, renderer: renderer, nodes: nodes, path: path };
 
   /* ---------- Utilitaires ---------- */

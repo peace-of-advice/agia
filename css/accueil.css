@@ -22,6 +22,8 @@
   .facade { animation: approche 2.6s cubic-bezier(0.22, 0.61, 0.25, 1) both; will-change: transform; }
   .devanture::before { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 30%, #000 85%); animation: approcheNoir 2.6s ease-out both; }
 }
+html:not(.pret) .facade, html:not(.pret) .devanture::before { animation-play-state: paused; }
+html.retour .facade, html.retour .devanture::before { animation: none; }
 @keyframes approche { from { transform: scale(0.62) translateY(4%); } to { transform: none; } }
 @keyframes approcheNoir { from { opacity: 1; } to { opacity: 0; } }
 
