@@ -25,7 +25,7 @@
     li.style.setProperty('--y', ((k * 53) % 5) * 6 + 'px');
     li.innerHTML = '<button type="button" class="piece__btn" aria-label="Voir N°' + w.n + ' en grand">' +
       '<img src="' + w.src + '" alt="N°' + w.n + (w.titre ? ' — ' + w.titre : '') + '" loading="lazy"></button>' +
-      '<p class="piece__cartel"><b>N°' + w.n + '</b> ' + (w.titre ? w.titre + ' ' : '') + '<span>' + w.date + '</span></p>';
+      '<p class="piece__cartel"><span>' + w.date + '</span></p>';   // sous l'œuvre : la date seule
     li.querySelector('button').addEventListener('click', function () { ouvrir(k); });
     mur.appendChild(li);
   });
