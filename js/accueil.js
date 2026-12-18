@@ -110,7 +110,7 @@
   var engine = null;
   var works = O.map(function (o, k) {
     var cache = null;
-    return { n: o.ch, title: o.nom, get src() { return cache || (cache = poster(o, k)); } };
+    return { id: o.id, n: o.ch, title: o.nom, get src() { return cache || (cache = poster(o, k)); } };
   });
 
   function osd(k) {

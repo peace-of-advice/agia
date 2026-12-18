@@ -1,5 +1,5 @@
 /* Agia — maquette TV (16/12) : la rue 3D de Paris, de nuit, dans une télévision cathodique.
- * Dérivé de Site/js/rue3d.js (v7). Différences : 5 arrêts = 5 onglets du site (affiches-enseignes),
+ * Dérivé de Site/js/rue3d.js (v7). Différences : 5 arrêts = 5 onglets du site (de vrais lieux, voir lieux3d.js),
  * ambiance nocturne (lune, réverbères au sodium, brume sombre), rendu basse définition (~300 lignes)
  * puis passe « tube cathodique » : courbure, lignes de balayage, masque RVB, aberration, bruit, glitchs modérés.
  *
@@ -25,6 +25,7 @@
  * Debug : ?fps affiche les IPS pendant les déplacements ; ?css force l'ancienne version (pour comparer).
  */
 import * as THREE from './vendor/three.module.min.js';
+import { LIEUX, makeLieu } from './lieux3d.js';
 
 var A = window.AgiaArchives;
 var street = document.getElementById('street');
@@ -271,6 +272,13 @@ function init() {
       P = { node: nd, n: best.n.clone(), p: md.p.clone(), s: streets[g] };
     }
     P.k = k; P.scale = scale; P.size = BASE * scale; P.tilt = tilt; P.y = GROUND + 40 + P.size / 2;
+    // onglet du site : un vrai lieu (galerie, arcade, cabine, cinéma, boîte) au lieu d'une affiche collée
+    var L = LIEUX[w.id];
+    if (L) {
+      P.lieu = L; P.size = L.w; P.tilt = 0; P.y = GROUND + L.y;
+      P.D = P.node ? Math.min(L.D, room - (L.out || 0)) : L.D;
+      if (L.out) P.p.addScaledVector(P.n, L.out);
+    }
     posters.push(P);
   });
 
@@ -353,9 +361,13 @@ function init() {
 
   // point de vue sur l'œuvre k : de biais, en amont, recul proportionnel à la taille, toujours sur la chaussée
   function view(k) {
-    var P = posters[k], D = DBASE * P.scale, cx, cz;
+    var P = posters[k], D = P.D || DBASE * P.scale, cx, cz;
     if (P.node) {                                     // pan coupé : de face, depuis la place
       cx = P.p.x + P.n.x * D; cz = P.p.y + P.n.y * D;
+      if (P.lieu && P.lieu.turn) {                    // un objet posé sur le trottoir se lit mieux de trois quarts
+        var ca = Math.cos(rad(P.lieu.turn)), sa = Math.sin(rad(P.lieu.turn));
+        cx = P.p.x + (P.n.x * ca - P.n.y * sa) * D; cz = P.p.y + (P.n.x * sa + P.n.y * ca) * D;
+      }
     } else {
       var th = rad(38), cosT = Math.min(Math.cos(th), (2 * P.s.hw - 480) / D);
       th = Math.acos(cosT);
@@ -412,6 +424,8 @@ function init() {
       for (var f = 0; f <= 1; f += 0.06) mark(c.x + (ex - c.x) * f, c.z + (ez - c.z) * f);
     });
     if (k < views.length - 1) for (var e = 0; e <= 1; e += 0.02) { var m = camAt(v, views[k + 1], e); mark(m.x, m.z); }
+    // devant un lieu : le trottoir reste dégagé (pas de réverbère, potelet ni barricade devant la porte)
+    if (P.lieu) for (var o2 = -0.6; o2 <= 0.6; o2 += 0.1) for (var d2 = 0; d2 <= 420; d2 += 70) mark(P.p.x + t.x * P.size * o2 + P.n.x * d2, P.p.y + t.y * P.size * o2 + P.n.y * d2);
   });
 
   /* ======================================================================
@@ -669,6 +683,19 @@ function init() {
   var blankX = blankC.getContext('2d'); blankX.fillStyle = '#d8d4ca'; blankX.fillRect(0, 0, 4, 4);
   var blank = new THREE.CanvasTexture(blankC); blank.colorSpace = THREE.SRGBColorSpace;
   posters.forEach(function (P2) {
+    if (P2.lieu) {
+      var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, onUpdate: function () { invalidate(true); } });
+      var nL = new THREE.Vector3(P2.n.x, 0, P2.n.y), xL = new THREE.Vector3().crossVectors(UP, nL);
+      basis.makeBasis(xL, UP, nL);
+      grp.quaternion.setFromRotationMatrix(basis);
+      grp.position.set(P2.p.x, GROUND, P2.p.y);
+      scene.add(grp);
+      // lumière devant le lieu (couleur de son enseigne) : éclaire le trottoir et la façade
+      var lampL = new THREE.PointLight(P2.lieu.lamp, LAMP_I * P2.lieu.li, 0, 2);
+      lampL.position.set(P2.p.x + nL.x * (P2.lieu.out ? 0 : 330), GROUND + (P2.lieu.out ? 240 : 430), P2.p.y + nL.z * (P2.lieu.out ? 0 : 330));
+      scene.add(lampL);
+      return;
+    }
     var maps = pasteMaps(P2.size, 40, maxAniso, P2.tilt);
     var mat = new THREE.MeshStandardMaterial({
       color: '#f2f0ea', alphaTest: 0.5, roughness: 0.88, metalness: 0,
@@ -691,6 +718,7 @@ function init() {
     P2.mesh = mesh;
   });
   function loadOne(mesh, done) {
+    if (!mesh) { if (done) done(); return; }
     var u = mesh.userData;
     if (u.loading) { if (done) done(); return; }
     u.loading = true;
@@ -708,7 +736,7 @@ function init() {
     for (var j = Math.max(0, k - 3); j <= Math.min(N - 1, k + 3); j++) loadOne(posters[j].mesh);
   }
   // les autres œuvres se chargent une à une quand la caméra est à l'arrêt
-  var idleQ = posters.map(function (P3) { return P3.mesh; });
+  var idleQ = posters.map(function (P3) { return P3.mesh; }).filter(Boolean);
   function idleLoad() {
     if (!idleQ.length) return;
     if (to) { setTimeout(idleLoad, 400); return; }
