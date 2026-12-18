@@ -176,7 +176,7 @@
     var li = document.createElement('li');
     var a = document.createElement('a');
     a.href = o.href;
-    a.innerHTML = '<span class="chaines__ch">' + o.ch + '</span><span class="chaines__nom">' + o.label + '</span><span class="chaines__desc">' + o.desc + '</span>';
+    a.innerHTML = '<span class="chaines__ch">' + o.ch + '</span><span class="chaines__nom">' + o.label + '</span>';
     a.addEventListener('mouseenter', function () { goTo(k); });
     a.addEventListener('focus', function () { goTo(k); });
     li.appendChild(a); ol.appendChild(li);
