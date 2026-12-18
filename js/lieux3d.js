@@ -375,60 +375,88 @@ var BUILD = {
     k.box(1000, 8, 40, 0, T + 144, 14, paint);
   },
 
-  /* ---------- CABINE TÉLÉPHONIQUE : posée sur le trottoir, allumée de l'intérieur ---------- */
+  /* ---------- CABINE TÉLÉPHONIQUE : modèle des rues de Paris (France Télécom, années 90) ----------
+   * montants en alu, vitres sur les quatre faces coupées par une traverse, soubassement plein,
+   * bandeau blanc « TÉLÉPHONE » en bleu sur le toit, publiphone à carte gris-bleu au fond */
   cabine: function (k) {
-    var THREE = k.THREE, y0 = 17;                       // sur le trottoir
-    var frame = k.std('#3c4046', { metalness: 0.7, roughness: 0.35 });
-    k.box(118, 10, 118, 0, y0, 0, k.std('#2a2c30', { metalness: 0.5 }));
-    [[-55, -55], [55, -55], [-55, 55], [55, 55]].forEach(function (p) { k.box(11, 228, 11, p[0], y0 + 10, p[1], frame); });
-    // traverse basse (soubassement plein, comme les cabines parisiennes)
-    [[0, 55, 110, 6], [0, -55, 110, 6], [55, 0, 6, 110], [-55, 0, 6, 110]].forEach(function (p) { k.box(p[2], 34, p[3], p[0], y0 + 10, p[1], frame); });
-    // toit lumineux : TÉLÉPHONE sur les quatre faces
-    var roofT = k.ctex(512, 170, function (x, w, h) {
-      x.fillStyle = '#e9edf0'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#1b2a6b'; x.fillRect(0, 0, w, 10); x.fillRect(0, h - 10, w, 10);
-      x.fillStyle = '#16191d'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      fit(x, 'TÉLÉPHONE', '900 #px ' + STENCIL, w - 40, 130); x.fillText('TÉLÉPHONE', w / 2, h / 2 + 6);
+    var THREE = k.THREE, y0 = 17, H = 236;                // sur le trottoir
+    var alu = k.std('#a3aab1', { metalness: 0.8, roughness: 0.32 });
+    var grey = k.std('#6b737b', { metalness: 0.5, roughness: 0.5 });
+    var BLUE = '#1f3f94';
+    k.box(126, 8, 126, 0, y0, 0, k.std('#3a3d41', { metalness: 0.4, roughness: 0.6 }));
+    [[-56, -56], [56, -56], [-56, 56], [56, 56]].forEach(function (p) { k.box(9, H, 9, p[0], y0 + 8, p[1], alu); });
+    // soubassement plein sur trois faces (la porte, côté rue, est vitrée jusqu'en bas)
+    k.box(104, 44, 3, 0, y0 + 8, -55, grey); k.box(3, 44, 104, -55, y0 + 8, 0, grey); k.box(3, 44, 104, 55, y0 + 8, 0, grey);
+    // traverses : bas, milieu (appui), haut
+    [y0 + 52, y0 + 150, y0 + H + 4].forEach(function (yy) {
+      k.box(104, 5, 5, 0, yy - 5, -56, alu); k.box(104, 5, 5, 0, yy - 5, 56, alu);
+      k.box(5, 5, 104, -56, yy - 5, 0, alu); k.box(5, 5, 104, 56, yy - 5, 0, alu);
     });
-    var roofSide = k.lit(roofT, 1.3), roofTop = k.std('#2f3237', { metalness: 0.6 });
-    var roof = new THREE.Mesh(new THREE.BoxGeometry(132, 44, 132), [roofSide, roofSide, roofTop, roofTop, roofSide, roofSide]);
-    roof.position.set(0, y0 + 238 + 22, 0); k.g.add(roof);
-    k.box(138, 6, 138, 0, y0 + 282, 0, roofTop);
-    // vitres (verre fumé, légèrement sali), autocollants et tags sur la vitre de face
+    // vitres (verre légèrement sali, un tag et un autocollant sur la porte)
     var glassT = k.ctex(256, 512, function (x, w, h) {
-      x.fillStyle = 'rgba(150,170,185,0.16)'; x.fillRect(0, 0, w, h);
-      grime(x, w, h, 3, 0.18);
-      x.save(); x.translate(60, 360); x.rotate(-0.2); x.font = '900 70px ' + STENCIL; x.fillStyle = 'rgba(200,32,28,0.75)'; x.fillText('AGIA', 0, 0); x.restore();
-      x.fillStyle = PAPIER; x.fillRect(150, 130, 70, 34); x.fillStyle = '#111'; x.font = '700 18px ' + MONO; x.fillText('EAP', 166, 154);
-      x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(30, 0, 6, h); x.fillRect(46, 0, 2, h);
+      x.fillStyle = 'rgba(160,178,192,0.13)'; x.fillRect(0, 0, w, h);
+      grime(x, w, h, 3, 0.16);
+      x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(30, 0, 5, h); x.fillRect(44, 0, 2, h);
     }, true);
-    var glass = new THREE.MeshStandardMaterial({ map: glassT, transparent: true, depthWrite: false, roughness: 0.05, metalness: 0.3, side: THREE.DoubleSide, emissive: '#cfdde8', emissiveIntensity: 0.05 });
-    [[0, 55, 0], [0, -55, Math.PI], [55, 0, Math.PI / 2], [-55, 0, -Math.PI / 2]].forEach(function (p) {
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(104, 218), glass);
-      m.position.set(p[0], y0 + 14 + 109, p[1]); m.rotation.y = p[2]; m.renderOrder = 2; k.g.add(m);
+    var doorT = k.ctex(256, 512, function (x, w, h) {
+      x.fillStyle = 'rgba(160,178,192,0.13)'; x.fillRect(0, 0, w, h);
+      grime(x, w, h, 5, 0.18);
+      // pictogramme bleu du combiné, en haut de la porte
+      x.fillStyle = BLUE; x.fillRect(w - 78, 22, 56, 56);
+      x.strokeStyle = '#fff'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.arc(w - 50, 58, 16, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+      x.fillStyle = '#fff'; x.fillRect(w - 70, 52, 10, 12); x.fillRect(w - 40, 52, 10, 12);
+      x.save(); x.translate(56, 400); x.rotate(-0.2); x.font = '900 70px ' + STENCIL; x.fillStyle = 'rgba(200,32,28,0.75)'; x.fillText('AGIA', 0, 0); x.restore();
+      x.fillStyle = PAPIER; x.fillRect(150, 300, 70, 34); x.fillStyle = '#111'; x.font = '700 18px ' + MONO; x.fillText('EAP', 166, 324);
+      x.fillStyle = 'rgba(255,255,255,0.16)'; x.fillRect(30, 0, 5, h);
+    }, true);
+    function pane(t, w, h, x, y, z, ry) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 0.05, metalness: 0.3, side: THREE.DoubleSide }));
+      m.position.set(x, y + h / 2, z); m.rotation.y = ry; m.renderOrder = 2; k.g.add(m);
+    }
+    pane(glassT, 104, H - 52, 0, y0 + 52, -55, Math.PI); pane(glassT, 104, H - 52, -55, y0 + 52, 0, -Math.PI / 2); pane(glassT, 104, H - 52, 55, y0 + 52, 0, Math.PI / 2);
+    pane(doorT, 104, H - 4, 0, y0 + 8, 55, 0);
+    // poignée verticale de la porte
+    k.box(4, 80, 4, 40, y0 + 90, 61, alu); k.box(4, 4, 6, 40, y0 + 92, 58, alu); k.box(4, 4, 6, 40, y0 + 166, 58, alu);
+    // bandeau du toit : blanc, « TÉLÉPHONE » en bleu, filet bleu dessous, éclairé de l'intérieur
+    var roofT = k.ctex(512, 140, function (x, w, h) {
+      x.fillStyle = '#f2f4f5'; x.fillRect(0, 0, w, h);
+      x.fillStyle = BLUE; x.fillRect(0, h - 16, w, 16);
+      // combiné stylisé à gauche
+      x.strokeStyle = BLUE; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.arc(64, 74, 28, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
+      x.fillStyle = BLUE; x.fillRect(30, 66, 18, 20); x.fillRect(80, 66, 18, 20);
+      x.textAlign = 'left'; x.textBaseline = 'middle';
+      fit(x, 'TÉLÉPHONE', '700 #px ' + GROT, w - 150, 74); x.letterSpacing = '4px'; x.fillText('TÉLÉPHONE', 122, h / 2 - 4); x.letterSpacing = '0px';
     });
-    // poignée de la porte (face rue)
-    k.box(4, 70, 4, 40, y0 + 100, 60, k.std('#b9bcc0', { metalness: 0.9, roughness: 0.2 }));
+    var roofSide = k.lit(roofT, 1.1), roofTop = k.std('#8f969d', { metalness: 0.7, roughness: 0.4 });
+    var roof = new THREE.Mesh(new THREE.BoxGeometry(124, 34, 124), [roofSide, roofSide, roofTop, roofTop, roofSide, roofSide]);
+    roof.position.set(0, y0 + H + 4 + 17, 0); k.g.add(roof);
+    k.box(134, 5, 134, 0, y0 + H + 38, 0, roofTop);
     // plafonnier
-    k.box(80, 4, 80, 0, y0 + 230, 0, k.std('#fff', { emissive: '#eaf3ff', emissiveIntensity: 3 }));
-    // le téléphone, sur la paroi du fond
-    var phoneT = k.ctex(256, 320, function (x, w, h) {
-      x.fillStyle = '#5a5f66'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#8fa58a'; x.fillRect(40, 30, 176, 46);
-      x.fillStyle = '#17210f'; x.font = '30px ' + VT; x.fillText('COMPOSEZ', 62, 64);
-      for (var i = 0; i < 12; i++) { var cx = 70 + (i % 3) * 58, cy = 110 + Math.floor(i / 3) * 44; x.fillStyle = '#2c2f34'; x.fillRect(cx - 20, cy - 16, 40, 32); x.fillStyle = PAPIER; x.font = '700 20px ' + MONO; x.textAlign = 'center'; x.fillText('123456789*0#'[i], cx, cy + 7); }
-      x.fillStyle = '#121316'; x.fillRect(60, 290, 136, 14);
+    k.box(70, 3, 70, 0, y0 + H - 4, 0, k.std('#fff', { emissive: '#eaf3ff', emissiveIntensity: 3 }));
+    // publiphone à carte, sur la paroi du fond
+    var phoneT = k.ctex(256, 384, function (x, w, h) {
+      x.fillStyle = '#56687c'; x.fillRect(0, 0, w, h);
+      x.fillStyle = BLUE; x.fillRect(0, 0, w, 40); x.fillStyle = '#fff'; x.font = '700 22px ' + GROT; x.textAlign = 'center'; x.fillText('TÉLÉCARTE', w / 2, 28);
+      x.fillStyle = '#9fb59a'; x.fillRect(36, 60, 184, 54);                       // écran à cristaux liquides
+      x.fillStyle = '#1d2a18'; x.font = '24px ' + VT; x.fillText('INSÉREZ', w / 2, 84); x.fillText('VOTRE CARTE', w / 2, 106);
+      for (var i = 0; i < 12; i++) {
+        var cx = 78 + (i % 3) * 50, cy = 150 + Math.floor(i / 3) * 40;
+        x.fillStyle = '#c9ced3'; x.fillRect(cx - 18, cy - 14, 36, 28);
+        x.fillStyle = '#1b1f24'; x.font = '700 18px ' + MONO; x.fillText('123456789*0#'[i], cx, cy + 6);
+      }
+      x.fillStyle = '#ffd200'; x.fillRect(60, 318, 136, 8);                        // fente de la carte
+      x.fillStyle = '#16191d'; x.fillRect(64, 320, 128, 4);
     });
-    k.box(46, 60, 14, 0, y0 + 120, -46, k.std('#4a4e55', { metalness: 0.5 }));
-    k.plane(46, 60, 0, y0 + 120, -38.9, k.lit(phoneT, 0.5));
-    // combiné noir à gauche du boîtier + fil
-    k.box(8, 34, 8, -30, y0 + 136, -42, k.std('#0d0d0e', { roughness: 0.4 }));
-    k.tube([[-30, y0 + 136, -42], [-34, y0 + 112, -36], [-28, y0 + 100, -35], [-20, y0 + 104, -37], [-14, y0 + 122, -40]], 1.2, k.std('#0d0d0e'));
-    // tablette + annuaire
-    k.box(80, 4, 26, 0, y0 + 100, -40, frame);
-    k.box(40, 8, 20, 18, y0 + 104, -42, k.std('#c9b43a'));
+    k.box(44, 70, 16, 4, y0 + 104, -46, k.std('#4a5b6e', { metalness: 0.5, roughness: 0.45 }));
+    k.plane(44, 70, 4, y0 + 104, -37.9, k.lit(phoneT, 0.45, { roughness: 0.4 }));
+    // combiné noir dans son crochet, cordon blindé (métal)
+    k.box(8, 6, 10, -24, y0 + 162, -44, grey);
+    k.box(9, 40, 9, -24, y0 + 126, -42, k.std('#101113', { roughness: 0.35 }));
+    k.tube([[-24, y0 + 128, -42], [-30, y0 + 108, -38], [-22, y0 + 98, -37], [-10, y0 + 104, -39], [-2, y0 + 118, -40]], 1.6, alu);
+    // tablette et annuaire
+    k.box(84, 4, 26, 4, y0 + 96, -40, alu);
+    k.box(36, 7, 22, 26, y0 + 100, -42, k.std('#d8c23a'));
   },
-
 
   /* ---------- CINÉMA : marquise à ampoules, vitrines d'affiches en relief, portes vitrées sur le hall ---------- */
   cinema: function (k) {
