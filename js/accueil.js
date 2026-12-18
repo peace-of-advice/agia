@@ -200,54 +200,74 @@
     else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('a, button'))) entrer();
   });
 
-  /* ---------- Verre brisé : impact, rayons, cercles irréguliers, éclats (dessin différent à chaque visite) ---------- */
+  /* ---------- Verre brisé : impact, rayons droits qui s'estompent, anneaux en zigzag, facettes qui réfractent ----------
+   * dessin différent à chaque visite ; un seul SVG statique (rien n'est animé) */
   (function () {
-    var svg = $('verre'), r = rng((Math.random() * 1e9) | 0), NS = 'http://www.w3.org/2000/svg';
-    var cx = 130 + r() * 70, cy = 120 + r() * 80, out = '';
-    var rays = [], n = 15;
-    for (var i = 0; i < n; i++) {
-      var a = i / n * Math.PI * 2 + (r() - 0.5) * 0.35, pts = [], d = 0, x = cx, y = cy;
-      var len = 260 + r() * 600;
-      while (d < len) { var st = 18 + r() * 40; d += st; a += (r() - 0.5) * 0.22; x += Math.cos(a) * st; y += Math.sin(a) * st * 0.95; pts.push([x, y]); }
-      rays.push(pts);
-      var line = cx + ',' + cy + ' ' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
-      // tranche sombre légèrement décalée, puis arête claire
-      out += '<polyline points="' + line + '" class="o" transform="translate(0.6,0.8)"/><polyline points="' + line + '" class="f"/>';
-      // petites fissures secondaires qui partent du rayon
-      for (var b = 2; b < pts.length - 1; b += 2 + Math.floor(r() * 3)) {
-        if (r() < 0.45) continue;
-        var ba = a + (r() < 0.5 ? 1 : -1) * (0.5 + r() * 0.7), bx = pts[b][0], by = pts[b][1], bp = [bx.toFixed(1) + ',' + by.toFixed(1)];
-        for (var s2 = 0, bl = 20 + r() * 60; s2 < bl; s2 += 10) { ba += (r() - 0.5) * 0.4; bx += Math.cos(ba) * 10; by += Math.sin(ba) * 10; bp.push(bx.toFixed(1) + ',' + by.toFixed(1)); }
-        out += '<polyline points="' + bp.join(' ') + '" class="f f--b"/>';
-      }
+    var svg = $('verre'), r = rng((Math.random() * 1e9) | 0);
+    var cx = 80 + r() * 90, cy = 440 + r() * 80,   // en bas à gauche : l'impact ne masque pas le nom de la chaîne
+    out = [], under = [];
+    function f(v) { return v.toFixed(1); }
+    function seg(x1, y1, x2, y2, op, w) {   // tranche sombre + arête claire, opacité variable le long de la fissure
+      under.push('<line x1="' + f(x1 + 0.5) + '" y1="' + f(y1 + 0.7) + '" x2="' + f(x2 + 0.5) + '" y2="' + f(y2 + 0.7) + '" stroke-opacity="' + (op * 0.8).toFixed(2) + '" class="o"/>');
+      out.push('<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke-opacity="' + op.toFixed(2) + '"' + (w ? ' stroke-width="' + w + '"' : '') + ' class="f"/>');
     }
-    // cercles concentriques brisés entre rayons voisins
-    [22, 48, 85, 140].forEach(function (rad, ri) {
+    // rayons : presque droits, quelques longs jusqu'aux bords, la plupart courts ; ils s'estompent et « accrochent » la lumière par endroits
+    var n = 17 + Math.floor(r() * 6), rays = [];
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 + (r() - 0.5) * (Math.PI * 2 / n) * 0.7;
+      var len = r() < 0.35 ? 700 + r() * 500 : 110 + r() * 380, pts = [[cx, cy, 0]], x = cx, y = cy, d = 0;
+      var fq = 0.012 + r() * 0.02, ph = r() * 6.3, base = 0.6 + r() * 0.4;
+      while (d < len) {
+        var st = 14 + r() * 26; a += (r() - 0.5) * 0.07; d += st;
+        var nx = x + Math.cos(a) * st, ny = y + Math.sin(a) * st, t = d / len;
+        var op = Math.pow(1 - t, 0.8) * base * (0.78 + 0.22 * Math.sin(d * fq + ph));   // varie doucement : la fissure accroche la lumière par endroits
+        if (d > 12) seg(x, y, nx, ny, op, t < 0.15 ? 1.1 : 0);
+        // fourche à angle fermé
+        if (d > 40 && r() < 0.07) {
+          var ba = a + (r() < 0.5 ? 1 : -1) * (0.25 + r() * 0.35), bx = nx, by = ny, bl = (len - d) * (0.2 + r() * 0.4);
+          for (var bd = 0; bd < bl; ) { var bs = 12 + r() * 20; bd += bs; ba += (r() - 0.5) * 0.08; var ex = bx + Math.cos(ba) * bs, ey = by + Math.sin(ba) * bs; seg(bx, by, ex, ey, op * Math.pow(1 - bd / bl, 0.8) * 0.8); bx = ex; by = ey; }
+        }
+        x = nx; y = ny; pts.push([x, y, d]);
+      }
+      rays.push(pts);
+    }
+    function at(P, dist) {                  // point du rayon P à la distance dist du centre (ou null)
+      for (var k = 1; k < P.length; k++) if (P[k][2] >= dist) { var p = P[k - 1], q = P[k], u = (dist - p[2]) / (q[2] - p[2] || 1); return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; }
+      return null;
+    }
+    // anneaux : segments entre rayons voisins, légèrement bombés, de plus en plus rares en s'éloignant
+    var rings = [16, 27, 41, 60, 86, 122, 170, 235];
+    var facets = [];
+    rings.forEach(function (R0, ri) {
       for (var j = 0; j < n; j++) {
-        if (r() < 0.25 + ri * 0.12) continue;
-        var A = rays[j], B = rays[(j + 1) % n];
-        var ia = Math.min(A.length - 1, Math.floor(rad / 30)), ib = Math.min(B.length - 1, Math.floor(rad / 30 + (r() - 0.5)));
-        if (ib < 0) ib = 0;
-        out += '<line x1="' + A[ia][0].toFixed(1) + '" y1="' + A[ia][1].toFixed(1) + '" x2="' + B[ib][0].toFixed(1) + '" y2="' + B[ib][1].toFixed(1) + '" class="f f--c"/>';
+        if (r() < 0.08 + ri * 0.1) continue;
+        var R1 = R0 * (0.85 + r() * 0.3), R2 = R0 * (0.85 + r() * 0.3);
+        var A = at(rays[j], R1), B = at(rays[(j + 1) % n], R2);
+        if (!A || !B) continue;
+        var mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, bow = (r() - 0.35) * 0.18;
+        var qx = mx + (mx - cx) * bow, qy = my + (my - cy) * bow;
+        var op = (0.75 - ri * 0.07) * (0.5 + r() * 0.5);
+        seg(A[0], A[1], qx, qy, op); seg(qx, qy, B[0], B[1], op * (0.6 + r() * 0.4));
+        if (ri < 5 && r() < 0.55) facets.push([j, ri, R1, R2]);
       }
     });
-    // trou au point d'impact + éclats plus clairs
+    // facettes : chaque éclat dévie la lumière un peu différemment (léger voile clair ou sombre)
+    var fac = facets.map(function (F) {
+      var R0 = rings[F[1]], Rn = rings[F[1] + 1];
+      var P = [at(rays[F[0]], F[2]), at(rays[F[0]], Rn), at(rays[(F[0] + 1) % n], Rn), at(rays[(F[0] + 1) % n], F[3])];
+      if (P.some(function (p) { return !p; })) return '';
+      var light = r() < 0.6, o = (0.03 + r() * 0.09) * (1 - F[1] * 0.15);
+      return '<polygon points="' + P.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="' + (light ? '#e6eef6' : '#000') + '" fill-opacity="' + o.toFixed(3) + '"/>';
+    }).join('');
+    // zone écrasée au point d'impact : petit trou irrégulier, verre pilé blanchi, micro-fêlures serrées
     var hole = [];
-    for (i = 0; i < 11; i++) { var aa = i / 11 * Math.PI * 2, rr = 14 + r() * 22; hole.push((cx + Math.cos(aa) * rr).toFixed(1) + ',' + (cy + Math.sin(aa) * rr).toFixed(1)); }
-    // verre pilé autour de l'impact (blanchi), puis le trou
-    out = '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="62" class="givre"/>' + out + '<polygon points="' + hole.join(' ') + '" class="trou"/>';
-    // micro-fêlures serrées autour du trou
-    for (i = 0; i < 26; i++) {
-      var ma = r() * Math.PI * 2, m0 = 16 + r() * 14, m1 = m0 + 8 + r() * 26;
-      out += '<line x1="' + (cx + Math.cos(ma) * m0).toFixed(1) + '" y1="' + (cy + Math.sin(ma) * m0).toFixed(1) + '" x2="' + (cx + Math.cos(ma + 0.1) * m1).toFixed(1) + '" y2="' + (cy + Math.sin(ma + 0.1) * m1).toFixed(1) + '" class="f f--b"/>';
+    for (i = 0; i < 13; i++) { var ha = i / 13 * Math.PI * 2, hr = 5 + r() * 7; hole.push(f(cx + Math.cos(ha) * hr) + ',' + f(cy + Math.sin(ha) * hr)); }
+    for (i = 0; i < 40; i++) {
+      var ma = r() * Math.PI * 2, m0 = 5 + r() * 8, m1 = m0 + 4 + r() * 16;
+      seg(cx + Math.cos(ma) * m0, cy + Math.sin(ma) * m0, cx + Math.cos(ma + (r() - 0.5) * 0.3) * m1, cy + Math.sin(ma + (r() - 0.5) * 0.3) * m1, 0.35 + r() * 0.4, 0.6);
     }
-    for (i = 0; i < 6; i++) {
-      var j2 = Math.floor(r() * n), P = rays[j2], Q = rays[(j2 + 1) % n], k2 = 1 + Math.floor(r() * 3);
-      if (!P[k2 + 1] || !Q[k2 + 1]) continue;
-      out = '<polygon class="eclat" points="' + [P[k2], P[k2 + 1], Q[k2 + 1], Q[k2]].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' + out;
-    }
-    var defs = '<defs><radialGradient id="givreG"><stop offset="0" stop-color="#e8eef4" stop-opacity="0.32"/><stop offset="0.45" stop-color="#e8eef4" stop-opacity="0.1"/><stop offset="1" stop-color="#e8eef4" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="eclatG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f2" stop-opacity="0.16"/><stop offset="0.6" stop-color="#dfe8f2" stop-opacity="0.03"/><stop offset="1" stop-color="#dfe8f2" stop-opacity="0.1"/></linearGradient></defs>';
-    svg.innerHTML = defs + out;
+    var defs = '<defs><radialGradient id="givreG"><stop offset="0" stop-color="#eef3f8" stop-opacity="0.55"/><stop offset="0.35" stop-color="#eef3f8" stop-opacity="0.16"/><stop offset="1" stop-color="#eef3f8" stop-opacity="0"/></radialGradient></defs>';
+    svg.innerHTML = defs + fac + '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="34" fill="url(#givreG)"/>' + under.join('') + out.join('') +
+      '<polygon points="' + hole.join(' ') + '" class="trou"/>';
   })();
 })();

@@ -64,13 +64,9 @@ html.retour .facade, html.retour .devanture::before { animation: none; }
 
 .vitrine__verre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 /* fêlures : un trait sombre (la tranche du verre) doublé d'un trait clair qui accroche la lumière */
-.vitrine__verre .o { fill: none; stroke: rgba(0, 0, 0, 0.45); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: bevel; }
-.vitrine__verre .f { fill: none; stroke: rgba(225, 232, 240, 0.5); stroke-width: 0.9; vector-effect: non-scaling-stroke; stroke-linejoin: bevel; }
-.vitrine__verre .f--c { stroke: rgba(225, 232, 240, 0.3); stroke-width: 0.7; }
-.vitrine__verre .f--b { stroke: rgba(225, 232, 240, 0.22); stroke-width: 0.6; }
-.vitrine__verre .eclat { fill: url(#eclatG); stroke: rgba(235, 240, 246, 0.55); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
-.vitrine__verre .trou { fill: rgba(0, 0, 0, 0.6); stroke: rgba(240, 244, 248, 0.75); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.vitrine__verre .givre { fill: url(#givreG); }
+.vitrine__verre .o { stroke: #05070a; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.vitrine__verre .f { stroke: #e9eff5; stroke-width: 0.8; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.vitrine__verre .trou { fill: rgba(0, 0, 0, 0.7); stroke: rgba(240, 244, 248, 0.8); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .vitrine::after { /* reflets sur le verre : la rue derrière le visiteur (réverbères flous), grand reflet en biais */
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; /* pas de mix-blend-mode : trop coûteux par-dessus l'écran animé */
   background:
