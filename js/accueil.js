@@ -110,8 +110,15 @@
   try { sortie = sessionStorage.getItem('agia-sortie'); sessionStorage.removeItem('agia-sortie'); } catch (er) {}
   if (sortie) document.documentElement.classList.add('retour');
   var estPret = false;
-  function pret() { if (estPret) return; estPret = true; requestAnimationFrame(function () { document.documentElement.classList.add('pret'); }); }
-  setTimeout(pret, 2500);                         // sans WebGL, ou machine très lente : on n'attend pas plus
+  // le zoom part quand la rue est dessinée ET que les polices sont chargées (elles redessinent les enseignes),
+  // puis deux images de marge : le gros du travail est fini, l'animation a le processeur pour elle
+  function pret() {
+    if (estPret) return; estPret = true;
+    var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('pret'); }); }); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go); else go();
+  }
+  // filet de sécurité : si la 3D n'a toujours rien affiché au bout de 8 s, on montre la version de secours
+  setTimeout(function () { if (!document.body.classList.contains('has-3d')) document.body.classList.add('no-3d'); pret(); }, 8000);
 
   /* ---------- Zapping ---------- */
   var cur = 0;

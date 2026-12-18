@@ -47,7 +47,7 @@ function start() {
     if (start.done) return;
     start.done = true;
     if (io) io.disconnect();
-    try { init(); } catch (err) { console.warn('[rue3d] WebGL indisponible, version CSS conservée.', err); }
+    try { init(); } catch (err) { console.warn('[rue3d] WebGL indisponible, version CSS conservée.', err); document.body.classList.add('no-3d'); if (A.ready) A.ready(); }
   }
 }
 
@@ -772,17 +772,26 @@ function init() {
     var ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
     ms.forEach(function (m) { ['map', 'emissiveMap'].forEach(function (k) { if (m[k] && lieuTex.indexOf(m[k]) < 0) lieuTex.push(m[k]); }); });
   }); });
+  // rien de lourd tant que le zoom d'arrivée n'est pas fini (2,6 s après la classe « pret »)
+  var zoomFin = 0;
+  function zoomEnCours() {
+    var h = document.documentElement.classList;
+    if (h.contains('retour')) return false;
+    if (!h.contains('pret')) return true;
+    if (!zoomFin) zoomFin = performance.now() + 2700;
+    return performance.now() < zoomFin;
+  }
   function uploadLieux() {
     clearTimeout(texTimer);
     texTimer = setTimeout(function step() {
-      if (to || entering) { texTimer = setTimeout(step, 300); return; }
+      if (to || entering || zoomEnCours()) { texTimer = setTimeout(step, 300); return; }
       lieuTex.forEach(function (t) { renderer.initTexture(t); });
     }, 200);
   }
   function idleLoad() {
     uploadLieux();
     if (!idleQ.length) return;
-    if (to) { setTimeout(idleLoad, 400); return; }
+    if (to || zoomEnCours()) { setTimeout(idleLoad, 400); return; }
     var go = function () { loadOne(idleQ.shift(), function () { setTimeout(idleLoad, 120); }); };
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else go();
   }
@@ -933,8 +942,16 @@ function init() {
       invalidate(true);
     }
   });
-  renderer.compile(scene, camera);
-  invalidate(true);
+  // shaders compilés en parallèle par le pilote quand c'est possible (le fil principal ne reste pas bloqué)
+  // puis textures envoyées à la carte graphique, avant la première image
+  var warm = function () {
+    scene.traverse(function (o) {
+      var ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(function (m) { ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'alphaMap'].forEach(function (k) { if (m[k] && m[k].image) renderer.initTexture(m[k]); }); });
+    });
+    invalidate(true);
+  };
+  if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(warm, warm); else { renderer.compile(scene, camera); warm(); }
   setTimeout(idleLoad, 3200);                // après le zoom d'arrivée : rien de lourd pendant l'animation
   if (/[?&]debug\b/.test(location.search)) window.__rue3d = { lists: Object.keys(lists).map(function (k) { return k + ':' + lists[k].length; }).join(' '), THREE: THREE, scene: scene, camera: camera, renderer: renderer, nodes: nodes, path: path };
 
