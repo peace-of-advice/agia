@@ -514,7 +514,7 @@ var BUILD = {
       fit(x, 'SÉANCE UNIQUE  ·  LE VLOG  ·  CE SOIR', '900 #px ' + STENCIL, w - 120, 70); x.fillText('SÉANCE UNIQUE  ·  LE VLOG  ·  CE SOIR', w / 2, h / 2 + 3);
       x.fillStyle = '#121010'; x.fillRect(0, 0, w, 6); x.fillRect(0, h - 6, w, 6);
     });
-    var marqFront = k.lit(marq, 1.1), marqBody = k.std('#2a0907', { metalness: 0.3, roughness: 0.4 });
+    var marqFront = k.lit(marq, 0.7), marqBody = k.std('#2a0907', { metalness: 0.3, roughness: 0.4 });
     var mq = new THREE.Mesh(new THREE.BoxGeometry(1080, 100, 190), [marqBody, marqBody, marqBody, marqBody, marqFront, marqBody]);
     mq.position.set(0, 370 + 50, 18 + 95); k.g.add(mq);
     k.box(1090, 8, 200, 0, 470, 113, gold); k.box(1090, 8, 200, 0, 362, 113, gold);
@@ -531,7 +531,7 @@ var BUILD = {
       neon(x, 'CINÉMA', w / 2, h / 2 + 8, '900 170px ' + STENCIL, '#ff3a2c', 26);
     }, true);
     k.box(720, 8, 30, 0, 478, 120, gold);
-    k.plane(760, 142, 0, 486, 124, k.lit(letters, 2.2, { side: THREE.DoubleSide, depthWrite: false }));
+    k.plane(760, 142, 0, 486, 124, k.lit(letters, 1.6, { side: THREE.DoubleSide, depthWrite: false }));
   },
 
   /* ---------- BOÎTE DE NUIT : porte rouge ouverte sur un couloir rouge, néon, cordon de velours ---------- */

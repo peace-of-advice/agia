@@ -76,7 +76,10 @@ function init() {
   renderer.shadowMap.enabled = Q.shadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  renderer.setPixelRatio(pr);
+  // la rue est dessinée dans une texture (crt.rt) puis passée au filtre de la télé : la sortie suit l'écran (net),
+  // et « pr » règle seulement le nombre de lignes de la rue (on le baisse si l'ordinateur peine)
+  var OUT = Math.min(dpr, 2);
+  renderer.setPixelRatio(OUT);
   var maxAniso = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
 
   /* ---------- Scène, brume, caméra ---------- */
@@ -790,10 +793,10 @@ function init() {
 
   var W = 0, H = 0;
   function resize() {
-    var r = street.getBoundingClientRect();
-    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    // taille de mise en page (sans le zoom d'arrivée, qui ne doit pas réduire la définition)
+    W = Math.max(1, street.clientWidth); H = Math.max(1, street.clientHeight);
     renderer.setSize(W, H, false);
-    crt.resize(W, H);
+    crt.resize(W * OUT, H * OUT, pr / Q.prMax);
     camera.aspect = W / H;
     // même perspective que la version CSS, mais au moins 44° de champ horizontal (téléphones en portrait)
     // en dessous de 760 px de haut, on garde le cadrage de 760 px (l'œuvre rétrécit au lieu d'être coupée)
@@ -833,8 +836,7 @@ function init() {
   }
   function setPR(v) {
     pr = Math.max(Q.prMin, Math.min(Q.prMax, v));
-    renderer.setPixelRatio(pr);
-    renderer.setSize(W, H, false);
+    crt.resize(W * OUT, H * OUT, pr / Q.prMax); dirty = true;
     try { sessionStorage.setItem('rue3d-pr', pr); } catch (e) {}
   }
   function toggleShadows(on) {
@@ -1667,7 +1669,7 @@ function makeZinc() {
    « Réduire les animations » : image fixe, sans bruit animé ni glitch. */
 function makeCRT(renderer, invalidate) {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LINES = 300;
+  var LINES = 540;                                     // assez de lignes pour lire les enseignes
   var rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: true });
   rt.texture.minFilter = rt.texture.magFilter = THREE.LinearFilter;
   var uni = {
@@ -1689,28 +1691,28 @@ function makeCRT(renderer, invalidate) {
       '  float edge = smoothstep(0.0, 0.012, uv.x) * smoothstep(1.0, 0.988, uv.x) * smoothstep(0.0, 0.016, uv.y) * smoothstep(1.0, 0.984, uv.y);',
       '  if (edge <= 0.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }',
       '  float row = floor(uv.y * rtSize.y);',
-      '  uv.x += (hash(vec2(row, floor(time * 24.0))) - 0.5) * 0.0012 * motion;',   // léger tremblement de ligne
+      '  uv.x += (hash(vec2(row, floor(time * 24.0))) - 0.5) * 0.0006 * motion;',   // léger tremblement de ligne
       '  float blk = floor(uv.y * 18.0);',
       '  float hit = step(0.72, hash(vec2(blk, gSeed + 3.0)));',
       '  uv.x += (hash(vec2(blk, gSeed)) - 0.5) * 0.07 * glitch * hit;',               // bandes décalées
-      '  float ca = (1.3 + glitch * 7.0) / rtSize.x;',
-      '  float px = 0.7 / rtSize.x;',
+      '  float ca = (0.55 + glitch * 7.0) / rtSize.x;',
+      '  float px = 0.35 / rtSize.x;',
       '  vec3 col;',
-      '  col.r = texture2D(tScene, uv + vec2(ca, 0.0)).r * 0.6 + texture2D(tScene, uv + vec2(ca + px, 0.0)).r * 0.4;',
-      '  col.g = texture2D(tScene, uv).g * 0.6 + texture2D(tScene, uv - vec2(px, 0.0)).g * 0.4;',
-      '  col.b = texture2D(tScene, uv - vec2(ca, 0.0)).b * 0.6 + texture2D(tScene, uv - vec2(ca - px, 0.0)).b * 0.4;',
+      '  col.r = texture2D(tScene, uv + vec2(ca, 0.0)).r * 0.8 + texture2D(tScene, uv + vec2(ca + px, 0.0)).r * 0.2;',
+      '  col.g = texture2D(tScene, uv).g * 0.8 + texture2D(tScene, uv - vec2(px, 0.0)).g * 0.2;',
+      '  col.b = texture2D(tScene, uv - vec2(ca, 0.0)).b * 0.8 + texture2D(tScene, uv - vec2(ca - px, 0.0)).b * 0.2;',
       '  col = tone(col);',
       '  col = pow(max(col, 0.0), vec3(1.0 / 2.2));',                         // vers l'écran (sRGB approché)
       '  float l = dot(col, vec3(0.299, 0.587, 0.114));',
-      '  col = mix(vec3(l), col, 0.5) * vec3(0.92, 1.0, 1.04);',             // couleurs ternes, froides
+      '  col = mix(vec3(l), col, 0.7) * vec3(0.94, 1.0, 1.03);',             // couleurs ternes, froides
       '  col = col * 0.92 + 0.035;',                                           // noirs « lavés » d\'un vieux tube
       '  float sl = sin(uv.y * rtSize.y * 3.14159);',
-      '  col *= mix(0.68, 1.06, sl * sl);',                                    // lignes de balayage
+      '  col *= mix(0.84, 1.03, sl * sl);',                                    // lignes de balayage
       '  float m = mod(gl_FragCoord.x, 3.0);',
-      '  col *= (m < 1.0 ? vec3(1.06, 0.9, 0.9) : (m < 2.0 ? vec3(0.9, 1.06, 0.9) : vec3(0.9, 0.9, 1.06)));',
+      '  col *= (m < 1.0 ? vec3(1.03, 0.96, 0.96) : (m < 2.0 ? vec3(0.96, 1.03, 0.96) : vec3(0.96, 0.96, 1.03)));',
       '  col *= 0.965 + 0.035 * sin(uv.y * 6.2832 * 1.3 - time * 1.1 * motion);',   // barre de ronflement
       '  float n = hash(floor(uv * rtSize) + fract(time * 7.13) * 91.0 * motion);',
-      '  col += (n - 0.5) * (0.06 + glitch * 0.08);',
+      '  col += (n - 0.5) * (0.03 + glitch * 0.08);',
       '  col = mix(col, vec3(n * 0.7), staticAmt);',                           // neige (changement de chaîne)
       '  col *= edge * smoothstep(1.55, 0.45, length(c * vec2(0.9, 1.0)));',  // vignette + coins arrondis
       '  gl_FragColor = vec4(col, 1.0);',
@@ -1724,8 +1726,8 @@ function makeCRT(renderer, invalidate) {
   var nextGlitch = performance.now() + 4000, gEnd = 0, zEnd = 0, lastDraw = 0, held = false;
   return {
     rt: rt,
-    resize: function (w, h) {
-      var lines = Math.min(LINES, h), cols = Math.round(lines * w / h);
+    resize: function (w, h, q) {
+      var lines = Math.min(Math.round(LINES * (q || 1)), Math.round(h)), cols = Math.round(lines * w / h);
       rt.setSize(cols, lines);
       uni.rtSize.value.set(cols, lines);
       uni.outSize.value.set(w, h);
