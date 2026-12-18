@@ -39,7 +39,7 @@ export function makeLieu(THREE, id, opt) {
     if (imgs[n]) return imgs[n];
     var im = new Image();
     im.onload = function () { redrawAll(); };
-    im.src = 'assets/oeuvres/' + n + '.jpg';
+    im.src = n.indexOf('/') >= 0 ? n : 'assets/oeuvres/' + n + '.jpg';   // une œuvre (« 015 ») ou un fichier du site
     return (imgs[n] = im);
   }
   function redrawAll() { redraws.forEach(function (f) { f(); }); onUpdate(); }
@@ -238,7 +238,7 @@ var BUILD = {
     var winT = k.glassTex(11, function (x, w, h) {                               // lettrage vinyle sur la vitre
       x.fillStyle = 'rgba(245,242,235,0.9)'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
       x.font = '700 22px ' + MONO; x.letterSpacing = '5px'; x.fillText('EVAN ART POINT', 30, h - 64);
-      x.font = '400 18px ' + MONO; x.fillText('ARCHIVES  ·  EXPOSITION EN COURS', 30, h - 36); x.letterSpacing = '0px';
+      x.font = '400 15px ' + MONO; x.fillText('EXPOSITION EN COURS', 30, h - 36); x.letterSpacing = '0px';
     });
     k.glass(605, 280, -107, 50, -14, winT);
     k.glass(830, 58, 0, 342, -14);
@@ -252,20 +252,27 @@ var BUILD = {
       k.box(50, T + 4, 28, xx, 0, 8, steel);
       k.box(58, 14, 34, xx, 0, 8, k.std('#0b0b0b'));
     });
-    var sign = k.ctex(1024, 112, function (x, w, h) {
+    // bandeau d'enseigne : le tampon EVAN ART POINT en caisson lumineux au centre, texte discret de part et d'autre
+    var band = k.ctex(1024, 144, function (x, w, h) {
       x.fillStyle = '#0c0c0d'; x.fillRect(0, 0, w, h);
-      x.fillStyle = '#f4f1ea'; x.textAlign = 'left'; x.textBaseline = 'middle';
-      x.font = '900 84px ' + STENCIL; x.letterSpacing = '18px'; x.fillText('GALERIE', 36, h / 2 + 4);
-      x.font = '700 24px ' + MONO; x.letterSpacing = '4px'; x.textAlign = 'right'; x.fillText('EVAN ART POINT', w - 36, h / 2 - 14); x.fillText('ARCHIVES · 2025', w - 36, h / 2 + 20);
-      x.letterSpacing = '0px';
+      x.fillStyle = 'rgba(244,241,234,0.85)'; x.textBaseline = 'middle'; x.font = '700 22px ' + MONO; x.letterSpacing = '6px';
+      x.textAlign = 'left'; x.fillText('ARCHIVES · 2025', 40, h / 2);
+      x.textAlign = 'right'; x.fillText('ENTRÉE LIBRE', w - 40, h / 2); x.letterSpacing = '0px';
     });
-    k.box(980, 92, 34, 0, T + 4, 14, k.std('#0c0c0d', { roughness: 0.5 }));
-    k.plane(900, 84, 0, T + 8, 31.2, k.lit(sign, 1.0));
-    k.box(1010, 10, 48, 0, T + 96, 18, steel); k.box(990, 8, 40, 0, T + 106, 14, steel);
-    // appliques au-dessus de l'enseigne
+    k.box(980, 140, 34, 0, T + 4, 14, k.std('#0c0c0d', { roughness: 0.5 }));
+    k.plane(960, 136, 0, T + 6, 31.2, k.lit(band, 0.9));
+    var stamp = k.ctex(1200, 704, function (x, w, h) {
+      var im = k.img('assets/marque/Tampon_EAP_Archives.svg');
+      if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, w, h); else { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); }
+    });
+    // caisson en saillie (cadre acier), face lumineuse : le blanc du tampon s'éclaire, les bandes noires restent sombres
+    k.box(246, 156, 22, 0, T - 4, 42, steel);
+    k.plane(230, 135, 0, T + 6, 53.2, k.lit(stamp, 1.15, { roughness: 0.3 }));
+    k.box(1010, 10, 48, 0, T + 144, 18, steel); k.box(990, 8, 40, 0, T + 154, 14, steel);
+    // appliques au-dessus de l'enseigne, tournées vers le caisson
     [-320, 320].forEach(function (xx) {
-      k.box(8, 8, 56, xx, T + 116, 40, steel);
-      k.box(30, 14, 26, xx, T + 108, 66, k.glow('#ffe9c0', 1.4));
+      k.box(8, 8, 56, xx, T + 164, 40, steel);
+      k.box(30, 14, 26, xx, T + 156, 66, k.glow('#ffe9c0', 1.4));
     });
   },
 

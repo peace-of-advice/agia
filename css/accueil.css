@@ -16,6 +16,15 @@
 .enseigne img { height: 100%; width: auto; opacity: 0.82; filter: drop-shadow(0 0 6px rgba(200, 32, 28, 0.55)); animation: neon 9s infinite steps(1); }
 @keyframes neon { 0%, 61%, 63%, 100% { opacity: 0.82; } 62% { opacity: 0.35; } 62.5% { opacity: 0.7; } }
 
+/* arrivée : on part de la rue, un peu en retrait, et on s'avance jusqu'à la vitrine */
+.facade { width: 100%; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 46%; }
+@media (prefers-reduced-motion: no-preference) {
+  .facade { animation: approche 2.6s cubic-bezier(0.22, 0.61, 0.25, 1) both; }
+  .devanture::before { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 30%, #000 85%); animation: approcheNoir 2.6s ease-out both; }
+}
+@keyframes approche { from { transform: scale(0.62) translateY(4%); filter: brightness(0.55) blur(1.2px); } 70% { filter: none; } to { transform: none; filter: none; } }
+@keyframes approcheNoir { from { opacity: 1; } to { opacity: 0; } }
+
 /* la vitrine */
 .vitrine {
   position: relative; width: min(1180px, 100%, (100svh - 150px) * 1.62); aspect-ratio: 1000 / 620; min-height: 380px;
@@ -140,7 +149,11 @@
   -webkit-mask-image: radial-gradient(ellipse 45% 35% at 26% 20%, #000, transparent 75%); mask-image: radial-gradient(ellipse 45% 35% at 26% 20%, #000, transparent 75%); }
 
 .tv__panneau { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6% 0; }
-.tv__marque { font-family: var(--mono); font-size: clamp(9px, 0.9vw, 12px); letter-spacing: 0.14em; color: #a59f95; border: 1px solid #55504a; padding: 3px 6px; }
+/* logo Agia gravé dans le bois : creux plus sombre, arête claire en bas, ombre en haut */
+.tv__marque { width: 62%; filter: drop-shadow(0 1px 0 rgba(255, 222, 180, 0.22)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55)); }
+.tv__marque i { display: block; aspect-ratio: 2842 / 2785;
+  background: linear-gradient(180deg, #160e08, #24170e 60%, #2e1e13);
+  -webkit-mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; }
 /* grille de haut-parleur en tissu tramé, derrière un cadre */
 .tv__hp { width: 100%; flex: 1; min-height: 60px; border-radius: 6px;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0 1px, transparent 1px 3px), linear-gradient(#2e2a25, #1c1916);
@@ -152,6 +165,7 @@
 .tv__bouton:hover { color: #fff; }
 .tv__bouton:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 0 #0e0d0c; }
 .tv__bouton--entrer { background: linear-gradient(#a71b18, #6f1210); color: #fff; }
+.tv__bouton--entrer svg { display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.4)); }
 .tv__voyant { width: 9px; height: 9px; border-radius: 50%; background: #ff3b2f; box-shadow: 0 0 10px #ff3b2f; }
 .tv__pied { width: 70%; height: 14px; margin: 0 auto; background: linear-gradient(#161514, #050505); border-radius: 0 0 8px 8px; }
 /* ombre de contact de la télé sur l'étagère */

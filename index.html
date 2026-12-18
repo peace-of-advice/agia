@@ -18,6 +18,8 @@
 <main>
   <!-- 01 · LA VITRINE BRISÉE : la télévision au milieu, la rue 3D dedans -->
   <section class="devanture" aria-label="Vitrine Agia">
+    <!-- tout ce bloc arrive en zoom depuis la rue à l'ouverture -->
+    <div class="facade">
     <div class="enseigne" aria-hidden="true">
       <img src="assets/marque/Logo_Agia_blanc.svg" alt="">
     </div>
@@ -44,12 +46,12 @@
             </div>
           </div>
           <div class="tv__panneau">
-            <div class="tv__marque" aria-hidden="true">AGIA·VISION</div>
+            <div class="tv__marque" aria-hidden="true"><i></i></div>
             <div class="tv__hp" aria-hidden="true"></div>
             <div class="tv__boutons">
               <button type="button" class="tv__bouton" id="chPrev" aria-label="Chaîne précédente"><span>CH −</span></button>
               <button type="button" class="tv__bouton" id="chNext" aria-label="Chaîne suivante"><span>CH +</span></button>
-              <a class="tv__bouton tv__bouton--entrer" id="chGo" href="galerie.html"><span>ENTRER</span></a>
+              <a class="tv__bouton tv__bouton--entrer" id="chGo" href="galerie.html" aria-label="Entrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></a>
             </div>
             <div class="tv__voyant" aria-hidden="true"></div>
           </div>
@@ -59,11 +61,10 @@
 
       <!-- le verre brisé (par-dessus, ne bloque pas les clics) -->
       <svg class="vitrine__verre" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true" id="verre"></svg>
-      <img class="vitrine__sticker" src="assets/marque/Tampon_EAP_Archives.svg" alt="" aria-hidden="true">
-      <div class="vitrine__scotch" aria-hidden="true"></div>
       <div class="vitrine__appui" aria-hidden="true"></div>
     </div>
     <div class="trottoir" aria-hidden="true"></div>
+    </div>
 
     <nav class="chaines" id="chaines" aria-label="Onglets du site">
       <ol id="listeChaines"></ol>
