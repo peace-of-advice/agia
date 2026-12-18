@@ -438,6 +438,18 @@ function init() {
   var boxCache = {};
   function box(w, h, d) { var key = w + 'x' + h + 'x' + d; return boxCache[key] || (boxCache[key] = new THREE.BoxGeometry(w, h, d)); }
 
+  // ouvertures des lieux sur un module de façade : [début, fin] le long du mur (depuis le centre c), hauteur
+  function holesOn(c, xl, n3, w) {
+    var out = [];
+    posters.forEach(function (P) {
+      if (!P.lieu || !P.lieu.hole || P.n.x * n3.x + P.n.y * n3.z < 0.99) return;
+      var dx = P.p.x - c.x, dz = P.p.y - c.z;
+      if (Math.abs(dx * n3.x + dz * n3.z) > 30) return;
+      var t = dx * xl.x + dz * xl.z, H = P.lieu.hole, a = Math.max(-w / 2, t + H[0]), b = Math.min(w / 2, t + H[1]);
+      if (b > a + 1) out.push([a, b, H[2]]);
+    });
+    return out.sort(function (p, q) { return p[0] - q[0]; });
+  }
   pieces.forEach(function (pc, pi) {
     var p0 = pc.p0, p1 = pc.p1, n3 = new THREE.Vector3(pc.n.x, 0, pc.n.y);
     var xl = new THREE.Vector3().crossVectors(UP, n3);
@@ -455,7 +467,18 @@ function init() {
       var u0 = 0, u1 = 1;
       if (len < FW * 0.75) { u0 = 0.5 - len / FW / 2; u1 = 0.5 + len / FW / 2; }
       if (rnd() < 0.5) { var t2 = u0; u0 = u1; u1 = t2; }       // miroir : le centre (où l'on colle) reste aveugle
-      facM.at(mid.x, mid.z).quad(c, xl, w, GROUND, FH, n3, u0, u1, 0, 1, col);
+      // ouvertures des lieux (vitrines, porches) : le mur est découpé, la salle est construite derrière (lieux3d.js)
+      var hs = holesOn(c, xl, n3, w);
+      if (!hs.length) facM.at(mid.x, mid.z).quad(c, xl, w, GROUND, FH, n3, u0, u1, 0, 1, col);
+      else {
+        var U = function (t) { return u0 + (u1 - u0) * (t + w / 2) / w; }, prev = -w / 2;
+        hs.forEach(function (hh) {
+          if (hh[0] > prev) facM.at(mid.x, mid.z).quad(c.clone().addScaledVector(xl, (prev + hh[0]) / 2), xl, hh[0] - prev, GROUND, FH, n3, U(prev), U(hh[0]), 0, 1, col);
+          facM.at(mid.x, mid.z).quad(c.clone().addScaledVector(xl, (hh[0] + hh[1]) / 2), xl, hh[1] - hh[0], GROUND + hh[2], FH - hh[2], n3, U(hh[0]), U(hh[1]), hh[2] / FH, 1, col);
+          prev = hh[1];
+        });
+        if (prev < w / 2) facM.at(mid.x, mid.z).quad(c.clone().addScaledVector(xl, (prev + w / 2) / 2), xl, w / 2 - prev, GROUND, FH, n3, U(prev), U(w / 2), 0, 1, col);
+      }
       // graffitis au rez-de-chaussée (jamais sous une œuvre)
       var ng = 1 + Math.floor(rnd() * 3.5);
       for (var gi = 0; gi < ng; gi++) {
@@ -684,7 +707,7 @@ function init() {
   var blank = new THREE.CanvasTexture(blankC); blank.colorSpace = THREE.SRGBColorSpace;
   posters.forEach(function (P2) {
     if (P2.lieu) {
-      var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, onUpdate: function () { invalidate(true); } });
+      var grp = makeLieu(THREE, works[P2.k].id, { aniso: maxAniso, lampI: LAMP_I, onUpdate: function () { invalidate(true); } });
       var nL = new THREE.Vector3(P2.n.x, 0, P2.n.y), xL = new THREE.Vector3().crossVectors(UP, nL);
       basis.makeBasis(xL, UP, nL);
       grp.quaternion.setFromRotationMatrix(basis);
