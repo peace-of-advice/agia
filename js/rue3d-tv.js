@@ -1736,13 +1736,13 @@ function makeCRT(renderer, invalidate) {
   rt.texture.minFilter = rt.texture.magFilter = THREE.LinearFilter;
   var uni = {
     tScene: { value: rt.texture }, rtSize: { value: new THREE.Vector2(4, 4) }, outSize: { value: new THREE.Vector2(4, 4) },
-    time: { value: 0 }, glitch: { value: 0 }, gSeed: { value: 0 }, staticAmt: { value: 0 }, motion: { value: reduce ? 0 : 1 }
+    time: { value: 0 }, glitch: { value: 0 }, gSeed: { value: 0 }, staticAmt: { value: 0 }, bands: { value: 18 }, motion: { value: reduce ? 0 : 1 }
   };
   var mat = new THREE.ShaderMaterial({
     uniforms: uni, depthTest: false, depthWrite: false, toneMapped: false,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: [
-      'uniform sampler2D tScene; uniform vec2 rtSize, outSize; uniform float time, glitch, gSeed, staticAmt, motion;',
+      'uniform sampler2D tScene; uniform vec2 rtSize, outSize; uniform float time, glitch, gSeed, staticAmt, motion, bands;',
       'varying vec2 vUv;',
       'float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
       'vec3 tone(vec3 c){ c *= 1.15; return c / (1.0 + c * 0.9); }',
@@ -1754,7 +1754,7 @@ function makeCRT(renderer, invalidate) {
       '  if (edge <= 0.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }',
       '  float row = floor(uv.y * rtSize.y);',
       '  uv.x += (hash(vec2(row, floor(time * 24.0))) - 0.5) * 0.0006 * motion;',   // léger tremblement de ligne
-      '  float blk = floor(uv.y * 18.0);',
+      '  float blk = floor(uv.y * bands);',
       '  float hit = step(0.72, hash(vec2(blk, gSeed + 3.0)));',
       '  uv.x += (hash(vec2(blk, gSeed)) - 0.5) * 0.07 * glitch * hit;',               // bandes décalées
       '  float ca = (0.55 + glitch * 7.0) / rtSize.x;',
@@ -1785,7 +1785,7 @@ function makeCRT(renderer, invalidate) {
   quad.frustumCulled = false;
   var post = new THREE.Scene(); post.add(quad);
   var cam = new THREE.Camera();
-  var nextGlitch = performance.now() + 4000, gEnd = 0, zEnd = 0, lastDraw = 0, held = false;
+  var nextGlitch = performance.now() + 3500, gAmp = 0.55, gJump = 0, gStatic = 0, gEnd = 0, zEnd = 0, lastDraw = 0, held = false;
   return {
     rt: rt,
     resize: function (w, h, q) {
@@ -1801,9 +1801,17 @@ function makeCRT(renderer, invalidate) {
       lastDraw = now;
       uni.time.value = now / 1000;
       if (!reduce) {
-        if (now > nextGlitch) { gEnd = now + 140 + Math.random() * 160; uni.gSeed.value = Math.random() * 100; nextGlitch = now + 5000 + Math.random() * 6000; }
-        uni.glitch.value = now < gEnd ? 0.55 : (now < zEnd ? 0.8 : 0);
-        uni.staticAmt.value = now < zEnd ? 0.55 * (zEnd - now) / 380 : 0;
+        // parasites : en moyenne toutes les ~6,7 s (1,2 fois plus souvent qu'avant), chacun différent :
+        // durée, force, nombre de bandes, sauts pendant le parasite, parfois un peu de neige, parfois une réplique juste après
+        if (now > nextGlitch) {
+          gEnd = now + 80 + Math.random() * 300; gAmp = 0.3 + Math.random() * 0.65; gJump = now;
+          uni.bands.value = [6, 11, 18, 27, 40][(Math.random() * 5) | 0];
+          gStatic = Math.random() < 0.3 ? 0.15 + Math.random() * 0.25 : 0;
+          nextGlitch = Math.random() < 0.2 ? gEnd + 120 + Math.random() * 500 : now + 3700 + Math.random() * 6000;
+        }
+        if (now < gEnd && now >= gJump) { uni.gSeed.value = Math.random() * 100; gJump = now + 35 + Math.random() * 110; }
+        uni.glitch.value = now < gEnd ? gAmp * (0.7 + Math.random() * 0.3) : (now < zEnd ? 0.8 : 0);
+        uni.staticAmt.value = now < zEnd ? 0.55 * (zEnd - now) / 380 : (now < gEnd ? gStatic : 0);
       }
       renderer.render(post, cam);
     }
