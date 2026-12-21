@@ -784,7 +784,7 @@ function init() {
     var h = document.documentElement.classList;
     if (h.contains('retour')) return false;
     if (!h.contains('pret')) return true;
-    if (!zoomFin) zoomFin = performance.now() + 2700;
+    if (!zoomFin) zoomFin = performance.now() + 3000;   // fin de la séquence d'allumage (logo compris)
     return performance.now() < zoomFin;
   }
   function uploadLieux() {

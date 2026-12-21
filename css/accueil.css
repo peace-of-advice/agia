@@ -33,8 +33,11 @@ html.retour .facade, html.retour .devanture::before { animation: none; }
 .tv__eteint::after { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; margin-top: -1px; opacity: 0;
   background: #f1f7f4; box-shadow: 0 0 14px 4px rgba(215, 240, 232, 0.75); transform: scaleX(0); }
 html:not(.pret) .tv__osd { opacity: 0; }
-.tv__osd { transition: opacity 0.3s 0.45s; }
-html.pret .tv__eteint { animation: ecranOn 0.75s ease-out forwards; }
+.tv__osd { transition: opacity 0.3s 2.45s; }
+html.retour .tv__osd { transition-delay: 0s; }
+/* séquence d'allumage (2,6 s, uniquement transform / opacity / clip-path sur de petits calques : pas de travail 3D pendant ce temps)
+   0 → 0,75 s : le trait s'ouvre · 0,6 → 2,2 s : logo Agia blanc qui glitche · 2,2 → 2,6 s : l'image de la rue apparaît */
+html.pret .tv__eteint { animation: ecranOn 2.6s linear forwards; }
 html.pret .tv__eteint::after { animation: ligneOn 0.75s cubic-bezier(0.3, 0.7, 0.2, 1) forwards; }
 html.retour .tv__eteint, .no-3d .tv__eteint { display: none; }
 @keyframes ligneOn {
@@ -44,8 +47,45 @@ html.retour .tv__eteint, .no-3d .tv__eteint { display: none; }
   55% { opacity: 0.95; transform: scaleX(1) scaleY(90); }
   100% { opacity: 0; transform: scaleX(1.05) scaleY(260); }
 }
-@keyframes ecranOn { 0%, 42% { background-color: transparent; opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { html.pret .tv__eteint { animation: none; display: none; } }
+@keyframes ecranOn { 0%, 84% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+/* logo : trois calques (blanc + fantômes rouge et cyan) découpés en bandes qui sautent */
+.tv__logo { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 2842 / 2785; transform: translate(-50%, -50%); opacity: 0; will-change: transform, opacity; }
+.tv__logo b, .tv__logo::before, .tv__logo::after { -webkit-mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; }
+.tv__logo b { position: absolute; inset: 0; z-index: 1; background: #f4f1ea; }
+.tv__logo::before, .tv__logo::after { content: ""; position: absolute; inset: 0; z-index: 2; mix-blend-mode: screen; opacity: 0.85; clip-path: inset(0 0 100% 0); }
+.tv__logo::before { background: #ff2a1c; }
+.tv__logo::after { background: #2ee6e0; }
+html.pret .tv__logo { animation: logoVie 2.2s linear forwards, logoSaut 2.2s steps(1, end) forwards; }
+html.pret .tv__logo::before { animation: fantomeR 0.9s steps(1, end) 0.55s 2; }
+html.pret .tv__logo::after { animation: fantomeC 0.9s steps(1, end) 0.55s 2; }
+@keyframes logoVie {
+  0%, 26% { opacity: 0; } 28% { opacity: 1; } 31% { opacity: 0.2; } 33%, 58% { opacity: 1; } 59% { opacity: 0.35; } 61%, 74% { opacity: 1; }
+  75% { opacity: 0.15; } 76%, 88% { opacity: 1; } 89% { opacity: 0.4; } 91%, 96% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes logoSaut {
+  0% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  30% { transform: translate(-46%, -50%) skewX(-8deg); clip-path: inset(18% 0 52% 0); }
+  32% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  45% { transform: translate(-53%, -49%); clip-path: inset(55% 0 12% 0); }
+  47% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  60% { transform: translate(-48%, -51%) scaleX(1.06); clip-path: inset(0 0 70% 0); }
+  62% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  77% { transform: translate(-55%, -50%) skewX(10deg); clip-path: inset(36% 0 30% 0); }
+  79% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+  90% { transform: translate(-47%, -50%) scaleY(0.92); clip-path: inset(62% 0 4% 0); }
+  92%, 100% { transform: translate(-50%, -50%); clip-path: inset(0 0 0 0); }
+}
+@keyframes fantomeR {
+  0% { transform: translate(-3%, 0); clip-path: inset(10% 0 60% 0); } 20% { transform: translate(4%, 1%); clip-path: inset(45% 0 30% 0); }
+  40% { transform: translate(-1.5%, 0); clip-path: inset(0 0 85% 0); } 60% { transform: translate(5%, -1%); clip-path: inset(70% 0 8% 0); }
+  80% { transform: translate(-4%, 0); clip-path: inset(30% 0 45% 0); } 100% { transform: none; clip-path: inset(0 0 100% 0); }
+}
+@keyframes fantomeC {
+  0% { transform: translate(3%, 0); clip-path: inset(50% 0 25% 0); } 20% { transform: translate(-4%, -1%); clip-path: inset(5% 0 75% 0); }
+  40% { transform: translate(2%, 1%); clip-path: inset(80% 0 2% 0); } 60% { transform: translate(-5%, 0); clip-path: inset(25% 0 55% 0); }
+  80% { transform: translate(3.5%, 0); clip-path: inset(60% 0 20% 0); } 100% { transform: none; clip-path: inset(0 0 100% 0); }
+}
+@media (prefers-reduced-motion: reduce) { html.pret .tv__eteint { animation: none; display: none; } .tv__osd { transition-delay: 0s; } }
 @keyframes approche { from { transform: scale(0.62) translateY(4%); } to { transform: none; } }
 @keyframes approcheNoir { from { opacity: 1; } to { opacity: 0; } }
 
