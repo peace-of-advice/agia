@@ -1,12 +1,7 @@
 /* Agia — maquette TV : section Créations (reprise de la première maquette) */
 (function () {
   'use strict';
-  // Vêtements uniquement (les créations graphiques sont dans la galerie)
-  var PIECES = [
-    { n: 'Pièce N°001', face: 'assets/creations/piece001_face.jpg', dos: 'assets/creations/piece001_dos.jpg', cartel: 'Pièce N°001 · 2 jeans Guess récupérés, fil blanc · pièce unique' },
-    { n: 'Pièce N°002', face: 'assets/creations/piece002_face.jpg', dos: 'assets/creations/piece002_dos.jpg', cartel: 'Pièce N°002 · [matières à préciser] · pièce unique' }
-  ];
-  var A_VENIR = ['Pièce N°003', 'Pièce N°004'];
+  var PIECES = window.AGIA_PIECES || [], A_VENIR = window.AGIA_A_VENIR || [];
   var boite = document.getElementById('pieces');
   if (!boite) return;
   var boutons = [];
@@ -16,6 +11,7 @@
     $('featFace').src = p.face; $('featFace').alt = p.n + ', vue de face';
     $('featDos').src = p.dos; $('featDos').alt = p.n + ', vue de dos';
     $('featCartel').textContent = p.cartel;
+    var dispo = document.querySelector('.creations__dispo'); if (dispo) dispo.href = 'boutique.html#piece-' + p.id;
     boutons.forEach(function (b, j) {
       b.classList.toggle('est-avant', j === k);
       b.setAttribute('aria-pressed', j === k ? 'true' : 'false');

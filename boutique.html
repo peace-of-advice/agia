@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL.AVAILABLE — Boutique Agia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/agia.css">
+<link rel="stylesheet" href="css/boutique.css">
+</head>
+<body class="p-boutique">
+<a class="skip" href="#catalogue">Aller au catalogue</a>
+<header class="salle-entete">
+  <a class="salle-entete__retour" href="index.html#creations">← Retour à l'accueil</a>
+  <img class="salle-entete__logo" src="assets/marque/Logo_Agia_blanc.svg" alt="Agia">
+  <button class="panier-bouton" type="button" id="ouvrirPanier" aria-controls="panier" aria-expanded="false">Panier <b id="nbPanier">0</b></button>
+</header>
+
+<main>
+  <section class="shop-titre">
+    <div class="shop-titre__bandeau" aria-hidden="true"><span>ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ </span></div>
+    <h1 class="salle-titre">All.available</h1>
+    <p class="shop-titre__intro">Pièces uniques, recousues à la main. Une seule de chaque : quand elle part, elle ne revient pas.</p>
+    <p class="a-faire">[Texte de présentation de la boutique à écrire avec Evan]</p>
+  </section>
+
+  <section class="catalogue" id="catalogue" aria-label="Catalogue">
+    <div class="catalogue__barre">
+      <span id="compte">0 pièce</span>
+      <div class="filtres" role="group" aria-label="Filtrer">
+        <button type="button" class="filtre" data-f="tout" aria-pressed="true">Tout</button>
+        <button type="button" class="filtre" data-f="dispo" aria-pressed="false">Disponible</button>
+        <button type="button" class="filtre" data-f="vendu" aria-pressed="false">Vendu</button>
+      </div>
+    </div>
+    <ul class="grille" id="grille"></ul>
+  </section>
+
+  <section class="infos" aria-label="Informations">
+    <div><h2>Livraison</h2><p>[Délais et tarifs à définir — France / Europe / monde]</p></div>
+    <div><h2>Pièce unique</h2><p>Chaque vêtement existe en un seul exemplaire. Photos non retouchées : les traces font partie de la pièce.</p></div>
+    <div><h2>Retours</h2><p>[Politique de retour à définir — 14 jours de rétractation pour la vente en ligne en France]</p></div>
+    <div><h2>Contact</h2><p>[Adresse de contact à fournir]</p></div>
+  </section>
+</main>
+
+<!-- fiche produit -->
+<dialog class="fiche" id="fiche" aria-labelledby="ficheTitre">
+  <button class="fiche__fermer" type="button" data-fermer aria-label="Fermer la fiche">✕</button>
+  <div class="fiche__images">
+    <img id="ficheFace" alt="">
+    <img id="ficheDos" alt="">
+  </div>
+  <div class="fiche__texte">
+    <p class="fiche__type" id="ficheType"></p>
+    <h2 class="salle-titre" id="ficheTitre"></h2>
+    <p class="fiche__prix" id="fichePrix"></p>
+    <dl class="fiche__details">
+      <dt>Matières</dt><dd id="ficheMatiere"></dd>
+      <dt>Taille</dt><dd id="ficheTaille"></dd>
+      <dt>Exemplaire</dt><dd>Pièce unique · 1 / 1</dd>
+    </dl>
+    <p class="fiche__desc" id="ficheDesc"></p>
+    <button class="btn-rouge" type="button" id="ficheAjout">Ajouter au panier</button>
+  </div>
+</dialog>
+
+<!-- panier -->
+<aside class="panier" id="panier" aria-label="Panier" hidden>
+  <div class="panier__tete"><h2>Panier</h2><button type="button" data-fermer-panier aria-label="Fermer le panier">✕</button></div>
+  <ul class="panier__liste" id="panierListe"></ul>
+  <p class="panier__vide" id="panierVide">Ton panier est vide.</p>
+  <div class="panier__pied">
+    <p class="panier__total"><span>Total</span><b id="panierTotal">—</b></p>
+    <button class="btn-rouge" type="button" id="commander" disabled>Passer commande</button>
+    <p class="a-faire">[Paiement à brancher : choisir l'outil de vente (Shopify, Stripe, Big Cartel…). Rien n'est encaissé sur cette maquette.]</p>
+  </div>
+</aside>
+<div class="voile" id="voile" hidden></div>
+
+<footer class="pied"><span>EVAN ART POINT — ALL.AVAILABLE</span><span>Boutique · maquette</span></footer>
+
+<script src="js/commun.js"></script>
+<script src="js/boutique.js"></script>
+</body>
+</html>

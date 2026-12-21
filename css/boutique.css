@@ -1,0 +1,86 @@
+/* Agia — maquette TV : boutique ALL.AVAILABLE */
+.panier-bouton { background: none; border: 1px solid #3a3a3f; color: var(--papier); font: inherit; letter-spacing: inherit; text-transform: uppercase; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; }
+.panier-bouton b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; background: var(--rouge); color: #fff; font-weight: 700; }
+.panier-bouton:hover { border-color: var(--rouge); }
+
+.shop-titre { text-align: center; padding: 0 clamp(16px, 3vw, 40px) 36px; }
+.shop-titre__bandeau { margin: 0 calc(-1 * clamp(16px, 3vw, 40px)) 40px; background: var(--rouge); overflow: hidden; white-space: nowrap; padding: 12px 0;
+  font-family: var(--stencil); font-weight: 900; font-size: clamp(22px, 3vw, 38px); line-height: 1; color: #0b0b0c; }
+.shop-titre__bandeau span { display: inline-block; animation: defile 38s linear infinite; }
+@keyframes defile { to { transform: translateX(-50%); } }
+.shop-titre .salle-titre { font-size: clamp(56px, 10vw, 150px); color: var(--papier); }
+.shop-titre__intro { max-width: 560px; margin: 18px auto 8px; font-size: clamp(16px, 1.6vw, 19px); color: var(--papier); }
+.a-faire { font-family: var(--mono); font-size: 12px; color: #b98a3c; margin: 6px 0; }
+
+.catalogue { padding: 0 clamp(16px, 3vw, 40px) 50px; }
+.catalogue__barre { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 0; margin-bottom: 22px; border-top: 1px solid #2a2a2e; border-bottom: 1px solid #2a2a2e;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.filtres { display: flex; gap: 6px; }
+.filtre { background: none; border: 1px solid #3a3a3f; color: var(--gris); font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 6px 12px; cursor: pointer; }
+.filtre[aria-pressed="true"] { border-color: var(--papier); color: var(--papier); }
+.grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 34px 22px; }
+.carte { display: flex; flex-direction: column; gap: 10px; }
+.carte__visuel { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #111; cursor: pointer; aspect-ratio: 4 / 5; overflow: hidden; outline: 1px solid #2a2a2e; }
+.carte__visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s, transform 0.6s; }
+.carte__dos { opacity: 0; }
+.carte__visuel:hover .carte__dos, .carte__visuel:focus-visible .carte__dos { opacity: 1; }
+.carte__visuel:hover img { transform: scale(1.03); }
+.carte__badge { position: absolute; left: 10px; top: 10px; padding: 4px 8px; background: #0b0b0c; color: var(--papier); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.carte--vendu .carte__badge { background: var(--rouge); color: #fff; }
+.carte--vendu img { filter: grayscale(1) brightness(0.6); }
+.carte--avenir .carte__visuel { cursor: default; background: none; outline: 1px dashed #4a4a50; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #6b6b70; }
+.carte__infos { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.carte__infos h2 { margin: 0; font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--papier); }
+.carte__prix { font-family: var(--mono); font-size: 14px; color: var(--papier); }
+.carte__infos p { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--gris); }
+.btn-contour, .btn-rouge { min-height: 46px; padding: 0 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.btn-contour { background: none; border: 1px solid var(--papier); color: var(--papier); }
+.btn-contour:hover:not(:disabled) { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.btn-rouge { background: var(--rouge); border: 1px solid var(--rouge); color: #fff; width: 100%; }
+.btn-rouge:hover:not(:disabled) { background: #e0261e; }
+.btn-contour:disabled, .btn-rouge:disabled { opacity: 0.45; cursor: default; }
+
+.infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; padding: 34px clamp(16px, 3vw, 40px); border-top: 1px solid #2a2a2e; }
+.infos h2 { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rouge); }
+.infos p { margin: 0; font-size: 14px; color: var(--gris); }
+
+/* fiche produit */
+.fiche { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 1px solid #3a3a3f; background: #0d0c0b; color: var(--papier); overflow: auto; }
+.fiche::backdrop { background: rgba(0, 0, 0, 0.78); }
+.fiche[open] { display: grid; grid-template-columns: 1.4fr 1fr; }
+.fiche__fermer { position: absolute; right: 12px; top: 10px; z-index: 2; background: #0b0b0c; border: 1px solid #3a3a3f; color: var(--papier); width: 40px; height: 40px; cursor: pointer; }
+.fiche__images { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #000; }
+.fiche__images img { width: 100%; height: 100%; max-height: 92vh; object-fit: cover; display: block; }
+.fiche__texte { padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; }
+.fiche__type { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); }
+.fiche .salle-titre { font-size: clamp(38px, 4.5vw, 64px); }
+.fiche__prix { margin: 0; font-family: var(--mono); font-size: 20px; }
+.fiche__details { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; padding: 12px 0; border-top: 1px solid #2a2a2e; border-bottom: 1px solid #2a2a2e; font-size: 14px; }
+.fiche__details dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); align-self: center; }
+.fiche__details dd { margin: 0; }
+.fiche__desc { margin: 0; color: var(--gris); font-size: 15px; }
+.fiche .btn-rouge { margin-top: auto; }
+
+/* panier */
+.voile { position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.6); }
+.panier { position: fixed; top: 0; right: 0; bottom: 0; z-index: 90; width: min(420px, 100vw); display: flex; flex-direction: column; background: #0d0c0b; border-left: 1px solid #3a3a3f; }
+.panier[hidden], .voile[hidden] { display: none; }
+.panier__tete { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #2a2a2e; }
+.panier__tete h2 { margin: 0; font-family: var(--mono); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+.panier__tete button { background: none; border: 1px solid #3a3a3f; color: var(--papier); width: 36px; height: 36px; cursor: pointer; }
+.panier__liste { list-style: none; margin: 0; padding: 8px 20px; flex: 1; overflow: auto; }
+.panier__liste li { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #1d1d20; }
+.panier__liste img { width: 72px; aspect-ratio: 4 / 5; object-fit: cover; }
+.panier__liste div { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--gris); }
+.panier__liste b { font-family: var(--mono); color: var(--papier); text-transform: uppercase; letter-spacing: 0.06em; }
+.panier__liste button { background: none; border: 0; color: var(--gris); font-family: var(--mono); font-size: 11px; text-decoration: underline; cursor: pointer; }
+.panier__vide { margin: 0; padding: 20px; color: var(--gris); }
+.panier__pied { padding: 16px 20px 20px; border-top: 1px solid #2a2a2e; display: flex; flex-direction: column; gap: 10px; }
+.panier__total { display: flex; justify-content: space-between; margin: 0; font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.panier__msg { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--papier); }
+
+@media (max-width: 760px) {
+  .fiche[open] { grid-template-columns: 1fr; }
+  .fiche__images img { max-height: 60vh; }
+}
+@media (prefers-reduced-motion: reduce) { .shop-titre__bandeau span { animation: none; } .carte__visuel img { transition: none; } }

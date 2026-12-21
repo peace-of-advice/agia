@@ -9,6 +9,15 @@
     { id: 'cinema', ch: '04', nom: 'CINÉMA', label: 'Cinéma', href: 'cinema.html', desc: 'Défilé résonnance' },
     { id: 'club', ch: '05', nom: 'BOÎTE DE NUIT', label: 'Boîte de nuit', href: 'club.html', desc: 'Radio underground et exclusivités' }
   ];
+  // Pièces (vêtements) en vente : utilisées par la section Créations de l'accueil et par la boutique.
+  // Prix, tailles et matières à confirmer avec Evan : rien n'est inventé ici.
+  window.AGIA_PIECES = [
+    { id: '001', n: 'Pièce N°001', face: 'assets/creations/piece001_face.jpg', dos: 'assets/creations/piece001_dos.jpg', matiere: '2 jeans Guess récupérés, fil blanc', type: 'Pantalon', taille: '[Taille à préciser]', prix: '[Prix]', etat: 'dispo',
+      cartel: 'Pièce N°001 · 2 jeans Guess récupérés, fil blanc · pièce unique', texte: '[Description de la pièce, en deux ou trois phrases — histoire, gestes, revendication.]' },
+    { id: '002', n: 'Pièce N°002', face: 'assets/creations/piece002_face.jpg', dos: 'assets/creations/piece002_dos.jpg', matiere: '[Matières à préciser]', type: 'Pantalon', taille: '[Taille à préciser]', prix: '[Prix]', etat: 'dispo',
+      cartel: 'Pièce N°002 · [matières à préciser] · pièce unique', texte: '[Description de la pièce, en deux ou trois phrases — histoire, gestes, revendication.]' }
+  ];
+  window.AGIA_A_VENIR = ['Pièce N°003', 'Pièce N°004'];
   window.AGIA_REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // En-tête des salles : « CH 0x · Lieu » devient un petit menu déroulant vers les autres chaînes
   function menuChaines() {
