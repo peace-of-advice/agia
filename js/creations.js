@@ -11,7 +11,6 @@
     $('featFace').src = p.face; $('featFace').alt = p.n + ', vue de face';
     $('featDos').src = p.dos; $('featDos').alt = p.n + ', vue de dos';
     $('featCartel').textContent = p.cartel;
-    var dispo = document.querySelector('.creations__dispo'); if (dispo) dispo.href = 'boutique.html#piece-' + p.id;
     boutons.forEach(function (b, j) {
       b.classList.toggle('est-avant', j === k);
       b.setAttribute('aria-pressed', j === k ? 'true' : 'false');
