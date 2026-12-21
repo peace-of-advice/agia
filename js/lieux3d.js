@@ -526,13 +526,13 @@ var BUILD = {
     k.glass(390, 58, 0, 270, -40, ent);
     k.box(400, 8, 12, 0, T - 4, -40, gold);
     // vitrines à affiches en relief : caisson doré, affiche en retrait, vitre devant, réglette lumineuse
-    [['002', 'CONFUSION', -370], ['011', 'LE VLOG', 370]].forEach(function (a, i) {
+    [['002', 'CONFUSION', -370], ['011', 'RÉSONNANCE', 370]].forEach(function (a, i) {
       var post = k.ctex(256, 384, function (x, w, h) {
         x.fillStyle = '#0d0c0b'; x.fillRect(0, 0, w, h);
         cover(x, k.img(a[0]), 14, 14, w - 28, h * 0.66, 'grayscale(0.4) contrast(1.2)');
         x.fillStyle = RED; x.fillRect(14, h * 0.7, w - 28, 6);
         x.fillStyle = PAPIER; x.textAlign = 'center'; fit(x, a[1], '900 #px ' + STENCIL, w - 40, 64); x.fillText(a[1], w / 2, h * 0.84);
-        x.font = '700 15px ' + MONO; x.fillStyle = '#e6c27a'; x.fillText(i ? 'CE SOIR · 21H' : 'ARCHIVES · 2025', w / 2, h * 0.94);
+        x.font = '700 15px ' + MONO; x.fillStyle = '#e6c27a'; x.fillText(i ? 'DÉFILÉ · CE SOIR' : 'ARCHIVES · 2025', w / 2, h * 0.94);
       });
       k.box(210, 310, 8, a[2], 35, 22, k.std('#140605'));                         // fond du caisson
       k.plane(176, 264, a[2], 58, 26.2, k.lit(post, 0.9, { roughness: 0.6 }));
@@ -545,7 +545,7 @@ var BUILD = {
     var marq = k.ctex(1024, 128, function (x, w, h) {
       x.fillStyle = '#f3ecd8'; x.fillRect(0, 0, w, h);
       x.fillStyle = '#121010'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      fit(x, 'SÉANCE UNIQUE  ·  LE VLOG  ·  CE SOIR', '900 #px ' + STENCIL, w - 120, 70); x.fillText('SÉANCE UNIQUE  ·  LE VLOG  ·  CE SOIR', w / 2, h / 2 + 3);
+      fit(x, 'SÉANCE UNIQUE  ·  DÉFILÉ RÉSONNANCE  ·  CE SOIR', '900 #px ' + STENCIL, w - 120, 70); x.fillText('SÉANCE UNIQUE  ·  DÉFILÉ RÉSONNANCE  ·  CE SOIR', w / 2, h / 2 + 3);
       x.fillStyle = '#121010'; x.fillRect(0, 0, w, 6); x.fillRect(0, h - 6, w, 6);
     });
     var marqFront = k.lit(marq, 0.7), marqBody = k.std('#2a0907', { metalness: 0.3, roughness: 0.4 });

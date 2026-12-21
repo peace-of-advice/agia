@@ -82,7 +82,7 @@
       x.strokeStyle = '#ece8df'; x.lineWidth = 3; x.strokeRect(34, 70, 444, 160);
       for (var i = 0; i < 22; i++) { x.fillStyle = i % 3 ? '#e6c27a' : '#5a5040'; x.beginPath(); x.arc(46 + i * 20.4, 82, 4, 0, 7); x.fill(); x.beginPath(); x.arc(46 + i * 20.4, 218, 4, 0, 7); x.fill(); }
       x.fillStyle = '#ece8df'; x.textAlign = 'center'; fit(x, 'CINÉMA', '900 #px ' + STENCIL, 400, 130); x.fillText('CINÉMA', 256, 200);
-      x.fillStyle = RED; x.font = '700 22px ' + MONO; x.fillText('SÉANCE UNIQUE : LE VLOG', 256, 450);
+      x.fillStyle = RED; x.font = '700 22px ' + MONO; x.fillText('SÉANCE UNIQUE : DÉFILÉ RÉSONNANCE', 256, 450);
       corner(x, o, true);
     },
     club: function (x, o) {
