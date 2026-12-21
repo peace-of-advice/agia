@@ -8,7 +8,18 @@
 .cabine__toit span { font-family: var(--stencil); font-weight: 900; font-size: 30px; letter-spacing: 0.12em; color: #f4efe3; text-shadow: 0 0 12px rgba(255, 245, 220, 0.6); }
 .cabine__corps { display: grid; grid-template-columns: 1fr minmax(260px, 1.3fr) 1fr; gap: 10px; padding: 10px; background: #26292e; border: 6px solid #1a1c1f; border-top: 0; }
 .cabine__vitre { position: relative; min-height: 420px; background: linear-gradient(160deg, rgba(150, 175, 195, 0.14), rgba(40, 50, 60, 0.25) 60%), #111418; border: 4px solid #1a1c1f; overflow: hidden; }
-.cabine__vitre .tag { position: absolute; left: 10%; top: 30%; font-family: var(--stencil); font-size: 56px; color: rgba(200, 32, 28, 0.55); transform: rotate(-12deg); }
+/* flanc droit de la borne : tôle d'acier brossé, logo Agia gravé à la verticale */
+.cabine__flanc { position: relative; min-height: 420px; overflow: hidden; border: 4px solid #1a1c1f;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #4a4f55, #6d737a 30%, #555a60 55%, #3a3e43);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 6px 0 14px rgba(0,0,0,0.45); }
+.cabine__flanc::before, .cabine__flanc::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c9ced3, #5b6066 70%); box-shadow: 0 1px 1px rgba(0,0,0,0.6); }   /* rivets */
+.cabine__flanc::before { top: 12px; } .cabine__flanc::after { bottom: 12px; }
+.cabine__grave { position: absolute; left: 50%; top: 50%; width: 82%; aspect-ratio: 2842 / 2785; transform: translate(-50%, -50%) rotate(-90deg);
+  background: linear-gradient(90deg, #1d2024, #2c3035 60%, #3a3f45);
+  -webkit-mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat; mask: url("../assets/marque/Logo_Agia_blanc.svg") center / contain no-repeat;
+  filter: drop-shadow(1.5px 0 0 rgba(255, 255, 255, 0.35)) drop-shadow(-1px 0 0 rgba(0, 0, 0, 0.7)); }
 /* combiné pendu sur le flanc gauche du publiphone, cordon blindé */
 .cabine__combine { position: absolute; right: -4px; top: 8%; height: 84%; width: auto; filter: drop-shadow(-6px 8px 8px rgba(0,0,0,0.7)); }
 .combine { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: linear-gradient(#3b3f46, #24272c); border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -4px 10px rgba(0,0,0,0.5); }
@@ -22,7 +33,7 @@
 .touche--vide { color: #8f8a80; cursor: not-allowed; }
 .combine__fente { align-self: center; padding: 6px 14px; border-radius: 4px; background: #121316; font-family: var(--mono); font-size: 11px; color: #777; letter-spacing: 0.1em; }
 .c-note { margin-top: 24px; }
-@media (max-width: 700px) { .cabine__corps { grid-template-columns: 1fr; } .cabine__vitre { display: none; } }
+@media (max-width: 700px) { .cabine__corps { grid-template-columns: 1fr; } .cabine__vitre, .cabine__flanc { display: none; } }
 
 /* ---------- CINÉMA ---------- */
 .p-cinema { background: #070606; }
