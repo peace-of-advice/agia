@@ -20,7 +20,21 @@
   <div class="cabine">
     <div class="cabine__toit"><span>TÉLÉPHONE</span></div>
     <div class="cabine__corps">
-      <div class="cabine__vitre cabine__vitre--g" aria-hidden="true"><span class="tag">AGIA</span><span class="sticker">EAP</span></div>
+      <div class="cabine__vitre cabine__vitre--g" aria-hidden="true"><span class="tag">AGIA</span>
+        <svg class="cabine__combine" viewBox="0 0 120 420" aria-hidden="true">
+          <defs><linearGradient id="bak" x1="0" x2="1"><stop offset="0" stop-color="#2a2c30"/><stop offset="0.45" stop-color="#121315"/><stop offset="1" stop-color="#050506"/></linearGradient>
+          <linearGradient id="acier" x1="0" x2="1"><stop offset="0" stop-color="#8d939a"/><stop offset="0.5" stop-color="#c9ced3"/><stop offset="1" stop-color="#5b6066"/></linearGradient></defs>
+          <!-- crochet fixé sur le flanc du publiphone -->
+          <rect x="84" y="40" width="36" height="16" rx="3" fill="url(#acier)"/><rect x="70" y="44" width="22" height="9" rx="3" fill="#6f747a"/>
+          <!-- combiné noir pendu au crochet : écouteur, poignée, micro -->
+          <path d="M34 22 q-6 0 -6 8 v34 q0 9 9 9 h6 v170 h-6 q-9 0 -9 9 v34 q0 8 6 8 h44 q6 0 6 -8 v-34 q0 -9 -9 -9 h-6 v-170 h6 q9 0 9 -9 v-34 q0 -8 -6 -8 z" fill="url(#bak)" stroke="#000" stroke-width="1.5"/>
+          <path d="M37 26 h38" stroke="rgba(255,255,255,0.14)" stroke-width="2"/><rect x="46" y="74" width="5" height="168" fill="rgba(255,255,255,0.06)"/>
+          <g fill="#0a0a0b"><circle cx="49" cy="38" r="2.2"/><circle cx="57" cy="38" r="2.2"/><circle cx="65" cy="38" r="2.2"/><circle cx="53" cy="46" r="2.2"/><circle cx="61" cy="46" r="2.2"/></g>
+          <g fill="#0a0a0b"><circle cx="49" cy="276" r="2.2"/><circle cx="57" cy="276" r="2.2"/><circle cx="65" cy="276" r="2.2"/><circle cx="53" cy="284" r="2.2"/><circle cx="61" cy="284" r="2.2"/></g>
+          <!-- cordon blindé (anneaux d'acier) jusqu'au publiphone -->
+          <g fill="url(#acier)" stroke="#3a3d41" stroke-width="0.8"><rect x="58.0" y="295.0" width="8" height="10" rx="2.5" transform="rotate(195 62.0 300.0)"/><rect x="56.2" y="302.0" width="8" height="10" rx="2.5" transform="rotate(193 60.2 307.0)"/><rect x="54.8" y="308.6" width="8" height="10" rx="2.5" transform="rotate(190 58.8 313.6)"/><rect x="53.9" y="314.8" width="8" height="10" rx="2.5" transform="rotate(187 57.9 319.8)"/><rect x="53.3" y="320.5" width="8" height="10" rx="2.5" transform="rotate(183 57.3 325.5)"/><rect x="53.2" y="325.7" width="8" height="10" rx="2.5" transform="rotate(179 57.2 330.7)"/><rect x="53.4" y="330.5" width="8" height="10" rx="2.5" transform="rotate(173 57.4 335.5)"/><rect x="54.1" y="334.8" width="8" height="10" rx="2.5" transform="rotate(167 58.1 339.8)"/><rect x="55.2" y="338.6" width="8" height="10" rx="2.5" transform="rotate(159 59.2 343.6)"/><rect x="56.7" y="342.0" width="8" height="10" rx="2.5" transform="rotate(151 60.7 347.0)"/><rect x="58.7" y="345.0" width="8" height="10" rx="2.5" transform="rotate(141 62.7 350.0)"/><rect x="61.0" y="347.5" width="8" height="10" rx="2.5" transform="rotate(131 65.0 352.5)"/><rect x="63.8" y="349.5" width="8" height="10" rx="2.5" transform="rotate(120 67.8 354.5)"/><rect x="66.9" y="351.1" width="8" height="10" rx="2.5" transform="rotate(111 70.9 356.1)"/><rect x="70.5" y="352.3" width="8" height="10" rx="2.5" transform="rotate(103 74.5 357.3)"/><rect x="74.5" y="353.0" width="8" height="10" rx="2.5" transform="rotate(95 78.5 358.0)"/><rect x="78.9" y="353.2" width="8" height="10" rx="2.5" transform="rotate(89 82.9 358.2)"/><rect x="83.7" y="353.0" width="8" height="10" rx="2.5" transform="rotate(84 87.7 358.0)"/><rect x="88.9" y="352.3" width="8" height="10" rx="2.5" transform="rotate(80 92.9 357.3)"/><rect x="94.6" y="351.1" width="8" height="10" rx="2.5" transform="rotate(77 98.6 356.1)"/><rect x="100.6" y="349.5" width="8" height="10" rx="2.5" transform="rotate(74 104.6 354.5)"/><rect x="107.1" y="347.5" width="8" height="10" rx="2.5" transform="rotate(71 111.1 352.5)"/><rect x="114.0" y="345.0" width="8" height="10" rx="2.5" transform="rotate(90 118.0 350.0)"/></g>
+        </svg>
+      </div>
       <div class="combine">
         <div class="combine__ecran" id="ecran" aria-live="polite">COMPOSEZ<br>VOTRE RÉSEAU</div>
         <div class="combine__reseaux">
@@ -33,7 +47,7 @@
         <div class="combine__clavier" id="clavier" aria-label="Clavier (décoratif)"></div>
         <div class="combine__fente" aria-hidden="true">TÉLÉCARTE ▸</div>
       </div>
-      <div class="cabine__vitre cabine__vitre--d" aria-hidden="true"><span class="affichette">APPELS<br>GRATUITS<br>POUR TOUS</span></div>
+      <div class="cabine__vitre cabine__vitre--d" aria-hidden="true"></div>
     </div>
   </div>
   <p class="a-faire c-note">[Liens des autres réseaux à fournir — seul Instagram est branché, sur @agir.dans.la.confusion]</p>
