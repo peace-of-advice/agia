@@ -31,7 +31,6 @@
 .touche:active { transform: translateY(2px); box-shadow: 0 1px 0 #16171a; }
 .touche--rouge { background: linear-gradient(#b8231e, #741411); }
 .touche--vide { color: #8f8a80; cursor: not-allowed; }
-.combine__fente { align-self: center; padding: 6px 14px; border-radius: 4px; background: #121316; font-family: var(--mono); font-size: 11px; color: #777; letter-spacing: 0.1em; }
 .c-note { margin-top: 24px; }
 @media (max-width: 700px) { .cabine__corps { grid-template-columns: 1fr; } .cabine__vitre, .cabine__flanc { display: none; } }
 
