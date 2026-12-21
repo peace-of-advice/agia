@@ -7,7 +7,7 @@
     { id: 'arcade', ch: '02', nom: 'ARCADE', label: 'Borne d\'arcade', href: 'arcade.html', desc: 'Manifestant contre CRS, 3 niveaux' },
     { id: 'cabine', ch: '03', nom: 'CABINE', label: 'Cabine téléphonique', href: 'cabine.html', desc: 'Les réseaux d\'Agia' },
     { id: 'cinema', ch: '04', nom: 'CINÉMA', label: 'Cinéma', href: 'cinema.html', desc: 'Défilé résonnance' },
-    { id: 'club', ch: '05', nom: 'LA BOÎTE', label: 'Boîte de nuit', href: 'club.html', desc: 'Radio underground et exclusivités' }
+    { id: 'club', ch: '05', nom: 'BOÎTE DE NUIT', label: 'Boîte de nuit', href: 'club.html', desc: 'Radio underground et exclusivités' }
   ];
   window.AGIA_REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // En-tête des salles : « CH 0x · Lieu » devient un petit menu déroulant vers les autres chaînes

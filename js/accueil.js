@@ -90,7 +90,7 @@
       x.strokeStyle = 'rgba(0,0,0,0.55)';
       for (var r = 30; r < 170; r += 9) { x.lineWidth = r % 2 ? 2 : 4; x.beginPath(); x.arc(256, 190, r, 0, 7); x.stroke(); }
       x.fillStyle = '#0c0b0b'; x.beginPath(); x.arc(256, 190, 26, 0, 7); x.fill();
-      x.fillStyle = '#0c0b0b'; x.textAlign = 'center'; fit(x, 'LA BOÎTE', '900 #px ' + STENCIL, 440, 140); x.fillText('LA BOÎTE', 256, 430);
+      x.fillStyle = '#0c0b0b'; x.textAlign = 'center'; fit(x, 'BOÎTE DE NUIT', '900 #px ' + STENCIL, 440, 140); x.fillText('BOÎTE DE NUIT', 256, 430);
       x.fillStyle = '#ece8df'; x.font = '700 19px ' + MONO; x.fillText('RADIO SOUS-SOL · 23H—6H', 256, 462);
       corner(x, o, true);
     }
