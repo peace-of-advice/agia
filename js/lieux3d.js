@@ -618,9 +618,9 @@ var BUILD = {
     k.box(176, 268, 6, -88, 2, 0, new THREE.MeshStandardMaterial({ map: doorT, roughness: 0.25, metalness: 0.1 }), hinge);
     // lampe rouge au-dessus de la porte
     k.box(60, 22, 24, 0, T + 20, 24, k.glow('#ff1a10', 3));
-    // néon LA BOÎTE
+    // néon CONFUSION
     var sign = k.ctex(1024, 220, function (x, w, h) {
-      neon(x, 'LA BOÎTE', w / 2, h * 0.44, '900 150px ' + STENCIL, '#ff2a1c', 30);
+      neon(x, 'CONFUSION', w / 2, h * 0.44, '900 150px ' + STENCIL, '#ff2a1c', 30);
       x.font = '700 30px ' + MONO; x.fillStyle = '#e8e4da'; x.textAlign = 'center'; x.shadowColor = '#fff'; x.shadowBlur = 8;
       x.fillText('23H — 6H  ·  RADIO SOUS-SOL', w / 2, h * 0.88);
     }, true);
@@ -628,7 +628,7 @@ var BUILD = {
     k.plane(620, 134, 0, T + 58, 30, k.lit(sign, 2.4, { depthWrite: false }));
     // flyers collés à gauche de la porte
     var fly = k.ctex(512, 400, function (x, w, h) {
-      var r = rng(17), list = [['EXCLU 01', RED], ['EXCLU 02', PAPIER], ['LA BOÎTE', '#d9c94a'], ['EXCLU 03', PAPIER], ['88.6 FM', RED], ['EXCLU 04', '#d9c94a']];
+      var r = rng(17), list = [['EXCLU 01', RED], ['EXCLU 02', PAPIER], ['CONFUSION', '#d9c94a'], ['EXCLU 03', PAPIER], ['88.6 FM', RED], ['EXCLU 04', '#d9c94a']];
       list.forEach(function (f, i) {
         var fx = (i % 3) * 165 + 10 + r() * 10, fy = Math.floor(i / 3) * 195 + 10 + r() * 10;
         x.save(); x.translate(fx + 75, fy + 90); x.rotate((r() - 0.5) * 0.12);
