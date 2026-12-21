@@ -194,7 +194,15 @@
     enCours = true;
     document.body.classList.add('is-entering');
     var pf = document.createElement('link'); pf.rel = 'prefetch'; pf.href = href; document.head.appendChild(pf);   // la page du lieu se charge pendant le trajet
-    engine.enter(cur, function () { location.href = href; });
+    engine.enter(cur, function () {
+      location.href = href;
+      // filet de sécurité : si la page du lieu ne s'ouvre pas (navigation bloquée, cadre restreint…), on rend la main
+      setTimeout(function () {
+        if (!enCours || document.visibilityState !== 'visible') return;
+        enCours = false; document.body.classList.remove('is-entering');
+        if (engine) engine.goTo(cur, true);
+      }, 4000);
+    });
   }
   // retour arrière (page restaurée depuis le cache) : on ressort dans la rue
   window.addEventListener('pageshow', function (e) {
