@@ -12,7 +12,7 @@
 .cabine__vitre .sticker { position: absolute; right: 12%; bottom: 18%; background: var(--papier); color: #111; font-family: var(--mono); font-weight: 700; padding: 4px 8px; transform: rotate(6deg); }
 .cabine__vitre .affichette { position: absolute; left: 12%; top: 16%; right: 12%; padding: 12px; background: #e9e5da; color: #111; font-family: var(--stencil); font-weight: 900; font-size: 26px; line-height: 0.95; transform: rotate(3deg); box-shadow: 0 4px 8px rgba(0,0,0,0.6); }
 .combine { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: linear-gradient(#3b3f46, #24272c); border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -4px 10px rgba(0,0,0,0.5); }
-.combine__ecran { min-height: 64px; padding: 10px 12px; background: #8fa58a; color: #17210f; font-family: var(--vt); font-size: 26px; line-height: 1; box-shadow: inset 0 3px 8px rgba(0,0,0,0.5); text-transform: uppercase; }
+.combine__ecran { min-height: 64px; padding: 10px 12px; background: #8fa58a; color: #17210f; font-family: var(--vt); font-size: 26px; line-height: 1; box-shadow: inset 0 3px 8px rgba(0,0,0,0.5); text-transform: uppercase; overflow-wrap: anywhere; }
 .combine__reseaux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .combine__clavier { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .touche { display: grid; place-items: center; min-height: 44px; padding: 6px; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: 13px; color: #e8e4da;
