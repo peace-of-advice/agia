@@ -69,13 +69,28 @@
     </nav>
   </section>
 
-  <!-- 02 · BOUTIQUE : en bas de page pour l'instant, à retravailler -->
+  <!-- 02 · BOUTIQUE : format de la première maquette — Créations (pièce en avant face/dos + vignettes) puis bandeau ALL.AVAILABLE -->
+  <section class="creations" id="creations" aria-labelledby="creationsTitre">
+    <h2 class="creations__titre salle-titre" id="creationsTitre">Créations</h2>
+    <div class="creations__avant">
+      <div class="creations__images">
+        <img id="featFace" src="assets/creations/piece001_face.jpg" alt="Pièce N°001, vue de face" loading="lazy">
+        <img id="featDos" src="assets/creations/piece001_dos.jpg" alt="Pièce N°001, vue de dos" loading="lazy">
+      </div>
+      <p class="creations__claim">[Revendication de la pièce, en une phrase — ex. ce qu'on <span class="accent">jette</span>, on le porte comme une cicatrice.]</p>
+    </div>
+    <div class="creations__pieces" id="pieces"></div>
+    <div class="creations__cartel">
+      <span id="featCartel">Pièce N°001 · 2 jeans Guess récupérés, fil blanc · pièce unique</span>
+      <a href="#boutique" class="creations__dispo">Disponible → ALL.AVAILABLE</a>
+    </div>
+  </section>
+
   <section class="boutique" id="boutique" aria-label="Boutique">
     <a href="#boutique" class="boutique__bandeau">
       <span class="boutique__defile" aria-hidden="true">ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ ALL.AVAILABLE ✕ </span>
       <span class="visually-hidden">Boutique — All available</span>
     </a>
-    <p class="boutique__note">[Boutique — à retravailler plus tard]</p>
   </section>
 </main>
 
@@ -86,6 +101,7 @@
 
 <script src="js/commun.js"></script>
 <script src="js/accueil.js"></script>
+<script src="js/creations.js"></script>
 <script type="module" src="js/rue3d-tv.js"></script>
 </body>
 </html>
