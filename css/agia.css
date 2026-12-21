@@ -40,6 +40,21 @@ body::after {
 .salle-entete__logo { height: 34px; width: auto; }
 .salle-entete__ch { color: var(--gris); }
 .salle-entete__ch b { color: var(--rouge); font-weight: 700; }
+/* menu déroulant des chaînes dans l'en-tête */
+.ch-menu { position: relative; justify-self: end; }
+.ch-menu > summary { list-style: none; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 4px 2px; }
+.ch-menu > summary::-webkit-details-marker { display: none; }
+.ch-menu > summary i { font-style: normal; font-size: 0.8em; transition: transform 0.2s; }
+.ch-menu[open] > summary i { transform: rotate(180deg); }
+.ch-menu > summary:hover, .ch-menu[open] > summary { color: var(--papier); }
+.ch-menu__liste { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; margin: 0; padding: 6px 0; list-style: none; min-width: 230px;
+  background: #0d0c0b; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 14px 30px rgba(0,0,0,0.6); }
+.ch-menu__liste a { display: flex; gap: 14px; padding: 9px 16px; text-decoration: none; color: var(--gris); white-space: nowrap; }
+.ch-menu__liste a b { color: var(--rouge); font-weight: 700; }
+.ch-menu__liste a:hover, .ch-menu__liste a:focus-visible { background: rgba(200, 32, 28, 0.14); color: var(--papier); outline: none; }
+.ch-menu__liste a[aria-current="page"] { color: var(--papier); }
+.ch-menu__liste a[aria-current="page"]::after { content: "●"; margin-left: auto; color: var(--rouge); font-size: 0.7em; align-self: center; }
+.ch-menu__rue { border-bottom: 1px solid rgba(255,255,255,0.08); }
 
 .salle-titre { font-family: var(--stencil); font-weight: 900; text-transform: uppercase; line-height: 0.85; letter-spacing: 0.01em; margin: 0; }
 .etiquette { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
