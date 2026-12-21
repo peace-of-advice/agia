@@ -432,12 +432,8 @@
     } else if (e.etat === 'charge') {
       e.x += e.dir * 175 * vit * dt;
       if (!e.aTouche && Math.abs(P.x - e.x) < 11) {
-        if (P.y < SOL - 22) {
-          if (Math.random() < 0.3 + 0.12 * Math.min(iNiv, 2)) { // bouclier incliné vers le haut : renvoyé
-            e.aTouche = true; P.vy = -160; P.vx = -e.dir * -1 * 0 + (P.x < e.x ? -150 : 150); P.recul = 0.35; blesse(6, e.x, 150);
-            texte(e.x, SOL - 44, 'BOUCLIER LEVÉ', '#c8201c');
-          }
-        } else { e.aTouche = true; blesse(10, e.x, 230); }
+        // pas de bouclier levé : un saut par-dessus la charge passe toujours (retiré à la demande de Luka, trop dur)
+        if (P.y >= SOL - 22) { e.aTouche = true; blesse(10, e.x, 230); }
       }
       if (e.t > 0.6) { if (!e.aTouche) esquive(); e.etat = 'recup'; e.t = 0; }
     } else if (e.etat === 'recup') {
@@ -581,9 +577,8 @@
     var r = perso(e.x, e.y, o);
     var f = e.dir;
     if (e.bouclier && e.mode !== 'baton') {
-      var leve = e.etat === 'charge' && P.y < SOL - 20;
-      rect(e.x + f * 7 - 1, r.ty - (leve ? 12 : 6), 3, 22, 'rgba(160,180,200,0.55)');
-      rect(e.x + f * 7, r.ty - (leve ? 12 : 6), 1, 22, 'rgba(220,230,240,0.7)');
+      rect(e.x + f * 7 - 1, r.ty - 6, 3, 22, 'rgba(160,180,200,0.55)');
+      rect(e.x + f * 7, r.ty - 6, 1, 22, 'rgba(220,230,240,0.7)');
       if (e.etat === 'prepare' && Math.sin(temps * 30) > 0) rect(e.x + f * 7 - 1, r.ty - 8, 3, 2, '#c8201c');
     }
     if (e.mode === 'baton' && e.bouclier) rect(e.x - f * 6, r.ty, 2, 12, 'rgba(160,180,200,0.5)');
